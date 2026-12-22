@@ -8,7 +8,14 @@
 <meta property="og:title" content="Dr. Mohamed Mashaly — Physical Therapy">
 <meta property="og:description" content="Books, learning platforms and research">
 <meta property="og:image" content="https://dmmashaly-dev.github.io/me.jpg">
-<link rel="icon" href="me.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#07263f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="د. مشالي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +120,18 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 @media(max-width:900px){.shelves{grid-template-columns:repeat(2,1fr)}.feats{grid-template-columns:repeat(2,1fr)}.roles,.grid3{grid-template-columns:1fr 1fr}.years{columns:2}}
 @media(max-width:700px){.hero .wrap,.exam,.about{grid-template-columns:1fr}.photo{order:-1;width:210px}.hero{text-align:center;padding-top:92px}.btns{justify-content:center}.nums{grid-template-columns:repeat(2,1fr)}.shelves,.grid3,.roles,.contact{grid-template-columns:1fr}.years{columns:1}.exam{padding:26px 20px}nav .logo{display:none}nav .links{margin-inline-start:0;flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bubble{display:none}}
+#install{position:fixed;z-index:11;bottom:18px;inset-inline-start:18px;display:flex;gap:6px}
+#install[hidden],#tabs{display:none}
+#install button{border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#go-install{background:linear-gradient(135deg,#f3cb5c,#d99b1f);color:#201600;padding:10px 20px}
+#no-install{background:var(--surface);color:var(--ink);width:40px}
+/* installed app: bottom tab bar */
+.app #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:12;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.app #tabs a{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-weight:700;font-size:12px;line-height:1.5;border-radius:12px;padding:4px 0}
+.app #tabs a b{font-size:20px}.app #tabs a.on{color:var(--head);background:color-mix(in srgb,var(--teal) 16%,transparent)}
+.app #up{bottom:calc(82px + env(safe-area-inset-bottom))}
+.app footer{padding-bottom:110px}
+.app .links{display:none}.app nav .logo{display:block;margin-inline-end:auto}
 </style>
 </head>
 <body>
@@ -237,6 +256,14 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 
 <footer>© <span id="yr">2026</span> <span data-ar="د. محمد مشالي — قسم العلاج الطبيعي، كليات بريدة الأهلية" data-en="Dr. Mohamed Mashaly — Physical Therapy Department, Buraydah Private Colleges">د. محمد مشالي — قسم العلاج الطبيعي، كليات بريدة الأهلية</span></footer>
 <button id="up" aria-label="Top">↑</button>
+<div id="tabs">
+<a href="#top"><b aria-hidden="true">🏠</b><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+<a href="#books"><b aria-hidden="true">📚</b><span data-ar="الكتب" data-en="Books">الكتب</span></a>
+<a href="#exam"><b aria-hidden="true">📝</b><span data-ar="الاختبارات" data-en="Exams">الاختبارات</span></a>
+<a href="#about"><b aria-hidden="true">👤</b><span data-ar="نبذة" data-en="About">نبذة</span></a>
+<a href="#contact"><b aria-hidden="true">✉️</b><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
+</div>
+<div id="install" hidden><button id="go-install" data-ar="📲 ثبّت التطبيق" data-en="📲 Install app">📲 ثبّت التطبيق</button><button id="no-install" aria-label="Close">✕</button></div>
 
 <script>
 (function(){
@@ -263,6 +290,27 @@ if(!calm){
   [['.hero',18],['.exam',10]].forEach(function(p){var h=$(p[0]);for(var i=0;i<p[1];i++){var b=document.createElement('i'),z=8+Math.random()*28;b.className='bubble';b.setAttribute('aria-hidden','true');b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*92+'%;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';h.appendChild(b)}});
   all('.num b').forEach(function(x){var n=+x.dataset.n,t0;requestAnimationFrame(function f(t){t0=t0||t;var k=Math.min((t-t0)/1200,1);x.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})});
 }
+})();
+</script>
+<script>
+(function(){
+var d=document.documentElement,box=document.getElementById('install'),ask=null;
+var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&]app=1/.test(location.search);
+if(app)d.classList.add('app');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!app)box.hidden=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;if(!app)box.hidden=false});
+addEventListener('appinstalled',function(){box.hidden=true});
+document.getElementById('go-install').onclick=function(){
+  if(ask){ask.prompt();ask=null;box.hidden=true}
+  else alert(d.lang==='ar'?'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'In Safari: tap Share, then "Add to Home Screen".')};
+document.getElementById('no-install').onclick=function(){box.hidden=true};
+function mark(){var cur='#top';document.querySelectorAll('section').forEach(function(s){if(s.getBoundingClientRect().top<250)cur='#'+s.id});
+  if(cur==='#experience'||cur==='#education'||cur==='#research'||cur==='#courses')cur='#about';
+  if(innerHeight+scrollY>=d.scrollHeight-4)cur='#contact';
+  document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.hash===cur)})}
+addEventListener('scroll',mark,{passive:true});mark();
 })();
 </script>
 </body>
