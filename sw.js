@@ -1,5 +1,5 @@
 // Offline support. Change VERSION when you replace images or icons.
-var PREFIX='mashaly-cv-', VERSION=PREFIX+'v1';
+var PREFIX='mashaly-cv-', VERSION=PREFIX+'v2';
 var FILES=['./','index.html','manifest.webmanifest','me.jpg','te.jpg','hydro.jpg','mmt.jpg','pa.jpg','el2.jpg','hq.jpg','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf(PREFIX)===0&&n!==VERSION}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});

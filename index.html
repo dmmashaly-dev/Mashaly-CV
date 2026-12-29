@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>د. محمد مشالي — أستاذ مساعد العلاج الطبيعي | Dr. Mohamed Mashaly</title>
-<meta name="description" content="Dr. Mohamed Mashaly, Assistant Professor of Physical Therapy: books, course platforms, licensure exam platform, research.">
+<meta name="description" content="Dr. Mohamed Mashaly, Assistant Professor of Physical Therapy: books, course platforms, Saudi License and National PT exam platforms, research.">
 <meta property="og:title" content="Dr. Mohamed Mashaly — Physical Therapy">
 <meta property="og:description" content="Books, learning platforms and research">
-<meta property="og:image" content="https://dmmashaly-dev.github.io/me.jpg">
+<meta property="og:image" content="https://dmmashaly-dev.github.io/Mashaly-CV/me.jpg">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -68,7 +68,7 @@ section{padding:66px 0 0}
 .title p{color:var(--muted);margin:8px 0 0}
 .shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .shelf{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex}
-.shelf a{display:flex;flex-direction:column;width:100%;color:inherit}
+.shelf{flex-direction:column}.shelf a{display:flex;flex-direction:column;width:100%;color:inherit;flex:1}.shelf a.buy{flex:none;display:block;text-align:center;padding:11px;border-top:1px solid var(--line);font-weight:800;color:var(--head);background:color-mix(in srgb,var(--gold) 22%,transparent)}.shelf a.buy:hover{background:color-mix(in srgb,var(--gold) 42%,transparent)}.credit{text-align:center;color:var(--muted);font-size:12.5px;margin:18px 0 0}
 .stage{display:flex;justify-content:center;align-items:center;padding:34px 16px 30px;height:350px;perspective:1100px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
 .book{max-width:min(210px,80%);max-height:286px;border-radius:8px 18px 18px 8px;box-shadow:-10px 0 0 -2px #d9dfe6,0 26px 40px rgba(8,42,70,.35);background:#fff;animation:float 6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-14px) rotate(-1.5deg)}}
@@ -76,14 +76,15 @@ section{padding:66px 0 0}
 .meta{padding:16px 20px 20px;border-top:4px solid var(--c);flex:1;display:flex;flex-direction:column}
 .meta h3{font-size:19px}.meta p{color:var(--muted);margin:4px 0 14px;flex:1;font-size:15px}
 .go{align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:6px 18px;font-weight:800;font-size:14px}
-.exam{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:#fff;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;background:linear-gradient(130deg,#0b2b52,#123f86 50%,#0b7f73);box-shadow:0 24px 50px rgba(8,42,70,.3)}
-.exam h2{color:#fff;font-size:clamp(24px,3.5vw,34px)}.exam p{opacity:.92}
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ex{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:30px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 20px 44px rgba(8,42,70,.28)}
+.ex.saudi{background:radial-gradient(420px 260px at 0 0,rgba(127,227,178,.30),transparent 70%),linear-gradient(150deg,#06402b,#0a6b45)}
+.ex.npt{background:radial-gradient(420px 260px at 0 0,rgba(122,176,255,.32),transparent 70%),linear-gradient(150deg,#0b2452,#1c4da1)}
+.ex h3{color:#fff;font-size:clamp(23px,3vw,30px);font-weight:900}.ex p{margin:8px 0 0;opacity:.95}.ex .sub{direction:ltr;margin:2px 0 6px;font-weight:700;font-size:14px;color:#ffe39a;opacity:1}
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:18px 0}.exs div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 6px;text-align:center}.exs b{display:block;font-size:clamp(16px,2.2vw,24px);line-height:1.5;white-space:nowrap;direction:rtl}[lang=en] .exs b{direction:ltr}.exs span{font-size:13px;opacity:.9}
+.ex ul{list-style:none;padding:0;margin:0 0 20px;flex:1}.ex li{padding-inline-start:28px;position:relative;margin:7px 0}.ex li::before{content:"✓";position:absolute;inset-inline-start:0;top:3px;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;font-size:12px;font-weight:900;background:#ffe39a;color:#201600}
+.ex .btn{align-self:stretch;text-align:center}.btn.white{background:#fff;color:#06402b}.ex small{margin-top:12px;opacity:.85;font-size:12.5px}
 .tag{display:inline-block;background:var(--gold);color:#201600;border-radius:999px;padding:2px 14px;font-weight:800;font-size:13px;margin-bottom:10px}
-.mock{background:#fff;color:#12283d;border-radius:18px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:float 7s ease-in-out infinite;direction:ltr}
-.mock i{display:block;height:9px;border-radius:9px;background:#e1ebf3;margin:8px 0}
-.mock .o{display:flex;gap:10px;align-items:center;margin:9px 0;padding:8px 10px;border:2px solid #e1ebf3;border-radius:11px}
-.mock .o::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #9bb3c8}
-.mock .o i{flex:1;margin:0}.mock .o.ok{border-color:var(--teal);background:#e7f7f3}.mock .o.ok::before{background:var(--teal);border-color:var(--teal)}
 .feats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .feats li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;font-weight:700}.feats b{display:block;font-size:28px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -112,13 +113,13 @@ details{break-inside:avoid;background:var(--surface);border:1px solid var(--line
 summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}summary b{font-size:18px;color:var(--head)}summary span{background:color-mix(in srgb,var(--teal) 18%,transparent);border-radius:999px;padding:0 12px;font-weight:800;font-size:13px}
 details ul{margin:8px 0 2px;padding-left:18px;font-size:14px;text-align:left}
 .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.contact a{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;font-weight:800;box-shadow:var(--shadow);transition:transform .2s;color:var(--head);overflow-wrap:anywhere}
+.contact.four{grid-template-columns:repeat(4,1fr);margin-top:16px}.contact.four a{padding:14px}.contact.four b{font-size:22px}.contact a{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;font-weight:800;box-shadow:var(--shadow);transition:transform .2s;color:var(--head);overflow-wrap:anywhere}
 .contact a:hover{transform:translateY(-5px);border-color:var(--teal)}.contact b{display:block;font-size:32px}.contact small{display:block;color:var(--muted)}
 footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;padding:30px 16px;font-size:14px}
 #up{position:fixed;bottom:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:20px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:9}#up.on{opacity:1;pointer-events:auto}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.shelves{grid-template-columns:repeat(2,1fr)}.feats{grid-template-columns:repeat(2,1fr)}.roles,.grid3{grid-template-columns:1fr 1fr}.years{columns:2}}
-@media(max-width:700px){.hero .wrap,.exam,.about{grid-template-columns:1fr}.photo{order:-1;width:210px}.hero{text-align:center;padding-top:92px}.btns{justify-content:center}.nums{grid-template-columns:repeat(2,1fr)}.shelves,.grid3,.roles,.contact{grid-template-columns:1fr}.years{columns:1}.exam{padding:26px 20px}nav .logo{display:none}nav .links{margin-inline-start:0;flex:1}}
+@media(max-width:700px){.hero .wrap,.exams,.about{grid-template-columns:1fr}.photo{order:-1;width:210px}.hero{text-align:center;padding-top:92px}.btns{justify-content:center}.nums{grid-template-columns:repeat(2,1fr)}.grid3,.roles,.contact{grid-template-columns:1fr}.years{columns:1}.contact.four{grid-template-columns:1fr 1fr}.shelves{gap:12px}.stage{height:214px;padding:16px 8px}.book{max-height:178px;max-width:84%;border-radius:6px 12px 12px 6px}.meta{padding:12px}.meta h3{font-size:15.5px}.meta p{font-size:13px;margin:3px 0 10px}.go{padding:5px 13px;font-size:13px}.shelf a.buy{font-size:12.5px;padding:9px 6px}.shelf{border-radius:16px}.ex{padding:24px 18px}nav .logo{display:none}nav .links{margin-inline-start:0;flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.bubble{display:none}}
 #install{position:fixed;z-index:11;bottom:18px;inset-inline-start:18px;display:flex;gap:6px}
 #install[hidden],#tabs{display:none}
@@ -157,7 +158,7 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 <p class="lead" data-ar="أكاديمي وأخصائي علاج طبيعي. أجمع هنا كتبي ومنصاتي التعليمية وأبحاثي، لتكون رحلة طالب العلاج الطبيعي أوضح وأمتع." data-en="Academic and physical therapist. My books, learning platforms and research in one place, to make the physical therapy student's journey clearer and more engaging.">أكاديمي وأخصائي علاج طبيعي. أجمع هنا كتبي ومنصاتي التعليمية وأبحاثي، لتكون رحلة طالب العلاج الطبيعي أوضح وأمتع.</p>
 <div class="btns">
 <a class="btn" href="#books" data-ar="📚 تصفح الكتب" data-en="📚 Browse books">📚 تصفح الكتب</a>
-<a class="btn gold" href="https://script.google.com/macros/s/AKfycbwNVJZ1BfoBU8Gx3Zha09eo9AvUei97RzMTJYCTXoFUuBEfpFZ_8yRGJ18-U2kaaTlr/exec" target="_blank" rel="noopener" data-ar="📝 منصة الاختبارات" data-en="📝 Exam platform">📝 منصة الاختبارات</a>
+<a class="btn gold" href="#exam" data-ar="📝 منصات الاختبارات" data-en="📝 Exam platforms">📝 منصات الاختبارات</a>
 <a class="btn ghost" href="#contact" data-ar="تواصل معي" data-en="Contact me">تواصل معي</a>
 </div>
 </div>
@@ -179,31 +180,48 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 
 <section id="books">
 <div class="title"><h2 data-ar="مكتبتي التعليمية" data-en="My Library">مكتبتي التعليمية</h2><p data-ar="اضغط على أي كتاب للدخول إلى منصته" data-en="Tap any book to open its platform">اضغط على أي كتاب للدخول إلى منصته</p></div>
-<div class="shelves"><article class="shelf rv" style="--c:#0e5a8a;--d:0.0s"><a href="https://dmmashaly-dev.github.io/therapeutic-exercises/" target="_blank" rel="noopener" aria-label="Therapeutic Exercises">
+<div class="shelves"><article class="shelf rv" style="--c:#a5450f;--d:0.0s"><a href="https://dmmashaly-dev.github.io/therapeutic-exercises/" target="_blank" rel="noopener" aria-label="Therapeutic Exercises">
 <div class="stage"><img class="book" src="te.jpg" alt="Therapeutic Exercises book cover" loading="lazy"></div>
-<div class="meta"><h3 data-ar="التمارين العلاجية" data-en="Therapeutic Exercises">التمارين العلاجية</h3><p data-ar="أسس التمرين العلاجي وتطبيقاته" data-en="Principles and practice of exercise therapy">أسس التمرين العلاجي وتطبيقاته</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#0d8f9c;--d:-1.1s"><a href="https://dmmashaly-dev.github.io/hydrotherapy/" target="_blank" rel="noopener" aria-label="Hydrotherapy">
+<div class="meta"><h3 data-ar="التمارين العلاجية" data-en="Therapeutic Exercises">التمارين العلاجية</h3><p data-ar="أسس التمرين العلاجي وتطبيقاته" data-en="Principles and practice of exercise therapy">أسس التمرين العلاجي وتطبيقاته</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#00707f;--d:-1.1s"><a href="https://dmmashaly-dev.github.io/hydrotherapy/" target="_blank" rel="noopener" aria-label="Hydrotherapy">
 <div class="stage"><img class="book" src="hydro.jpg" alt="Hydrotherapy book cover" loading="lazy"></div>
-<div class="meta"><h3 data-ar="العلاج المائي" data-en="Hydrotherapy">العلاج المائي</h3><p data-ar="خصائص الماء واستخدامه في التأهيل" data-en="Water properties and aquatic rehabilitation">خصائص الماء واستخدامه في التأهيل</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#a8452f;--d:-2.2s"><a href="https://dmmashaly-dev.github.io/Manual-Muscle-Testing/" target="_blank" rel="noopener" aria-label="Manual Muscle Testing">
+<div class="meta"><h3 data-ar="العلاج المائي" data-en="Hydrotherapy">العلاج المائي</h3><p data-ar="خصائص الماء واستخدامه في التأهيل" data-en="Water properties and aquatic rehabilitation">خصائص الماء واستخدامه في التأهيل</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#5b3a9c;--d:-2.2s"><a href="https://dmmashaly-dev.github.io/Manual-Muscle-Testing/" target="_blank" rel="noopener" aria-label="Manual Muscle Testing">
 <div class="stage"><img class="book" src="mmt.jpg" alt="Manual Muscle Testing book cover" loading="lazy"></div>
-<div class="meta"><h3 data-ar="الفحص اليدوي للعضلات" data-en="Manual Muscle Testing">الفحص اليدوي للعضلات</h3><p data-ar="تقييم قوة العضلات ودرجاتها" data-en="Assessing and grading muscle strength">تقييم قوة العضلات ودرجاتها</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#1f4e86;--d:-3.3000000000000003s"><a href="https://dmmashaly-dev.github.io/physical-agents/" target="_blank" rel="noopener" aria-label="Electrotherapy I">
+<div class="meta"><h3 data-ar="الفحص اليدوي للعضلات" data-en="Manual Muscle Testing">الفحص اليدوي للعضلات</h3><p data-ar="تقييم قوة العضلات ودرجاتها" data-en="Assessing and grading muscle strength">تقييم قوة العضلات ودرجاتها</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#8f2735;--d:-3.3000000000000003s"><a href="https://dmmashaly-dev.github.io/physical-agents/" target="_blank" rel="noopener" aria-label="Electrotherapy I">
 <div class="stage"><img class="book" src="pa.jpg" alt="Electrotherapy I book cover" loading="lazy"></div>
-<div class="meta"><h3 data-ar="العلاج الكهربائي 1 (العوامل الفيزيائية)" data-en="Electrotherapy I">العلاج الكهربائي 1 (العوامل الفيزيائية)</h3><p data-ar="النظرية والتطبيق — 351 RHS" data-en="Theory and practice — 351 RHS">النظرية والتطبيق — 351 RHS</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#174a9c;--d:-4.4s"><a href="https://dmmashaly-dev.github.io/Electotherap-II/" target="_blank" rel="noopener" aria-label="Electrotherapy 2">
+<div class="meta"><h3 data-ar="العلاج الكهربائي 1 (العوامل الفيزيائية)" data-en="Electrotherapy I">العلاج الكهربائي 1 (العوامل الفيزيائية)</h3><p data-ar="النظرية والتطبيق — 351 RHS" data-en="Theory and practice — 351 RHS">النظرية والتطبيق — 351 RHS</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#1746a2;--d:-4.4s"><a href="https://dmmashaly-dev.github.io/Electotherap-II/" target="_blank" rel="noopener" aria-label="Electrotherapy 2">
 <div class="stage"><img class="book" src="el2.jpg" alt="Electrotherapy 2 book cover" loading="lazy"></div>
-<div class="meta"><h3 data-ar="العلاج الكهربائي 2" data-en="Electrotherapy 2">العلاج الكهربائي 2</h3><p data-ar="المبادئ والأجهزة والتطبيقات" data-en="Principles, modalities and applications">المبادئ والأجهزة والتطبيقات</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article><article class="shelf rv" style="--c:#6a3fa0;--d:-5.5s"><a href="https://dmmashaly-dev.github.io/Health-Care-Qualty/" target="_blank" rel="noopener" aria-label="Quality Management in Health Care">
+<div class="meta"><h3 data-ar="العلاج الكهربائي 2" data-en="Electrotherapy 2">العلاج الكهربائي 2</h3><p data-ar="المبادئ والأجهزة والتطبيقات" data-en="Principles, modalities and applications">المبادئ والأجهزة والتطبيقات</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a><a class="buy" href="https://www.amazon.co.uk/dp/B0HY5DRM8W" target="_blank" rel="noopener" data-ar="🛒 النسخة الورقية على أمازون" data-en="🛒 Paperback on Amazon">🛒 النسخة الورقية على أمازون</a></article><article class="shelf rv" style="--c:#1f6e49;--d:-5.5s"><a href="https://dmmashaly-dev.github.io/Health-Care-Qualty/" target="_blank" rel="noopener" aria-label="Quality Management in Health Care">
 <div class="stage"><img class="book" src="hq.jpg" alt="Quality Management in Health Care book cover" loading="lazy"></div>
 <div class="meta"><h3 data-ar="جودة الرعاية الصحية" data-en="Quality Management in Health Care">جودة الرعاية الصحية</h3><p data-ar="الجودة وسلامة المرضى والاعتماد" data-en="Quality, patient safety and accreditation">الجودة وسلامة المرضى والاعتماد</p><span class="go" data-ar="ادخل المنصة ←" data-en="Open platform →">ادخل المنصة ←</span></div></a></article></div>
+<p class="credit" dir="ltr">Cover pictures: Yeza, Rathfelder, Almondbite3 (CC BY-SA 4.0), Shixart1985 (CC BY 2.0), via Wikimedia Commons, cropped. Anatomy: BodyParts3D (CC BY-SA 2.1 JP).</p>
+<div class="title" style="margin:40px 0 0"><h2 data-ar="كيف تعمل منصات المقررات؟" data-en="How the course platforms work">كيف تعمل منصات المقررات؟</h2></div>
+<ul class="feats"><li class="rv"><b>🔐</b><span data-ar="دخول بكود خاص لكل طالب" data-en="Personal access code for every student">دخول بكود خاص لكل طالب</span></li><li class="rv"><b>🔓</b><span data-ar="فصول تُفتح تدريجيًا بعد اجتياز الاختبار" data-en="Chapters unlock after passing each quiz">فصول تُفتح تدريجيًا بعد اجتياز الاختبار</span></li><li class="rv"><b>📝</b><span data-ar="أسئلة تُصحَّح تلقائيًا" data-en="Auto-graded questions">أسئلة تُصحَّح تلقائيًا</span></li><li class="rv"><b>📊</b><span data-ar="متابعة تقدّم الطالب" data-en="Student progress tracking">متابعة تقدّم الطالب</span></li></ul>
 </section>
 
 <section id="exam">
-<div class="exam rv">
-<div><span class="tag" data-ar="العلاج الطبيعي" data-en="Physical Therapy">العلاج الطبيعي</span>
-<h2 data-ar="منصة اختبارات الرخصة المهنية" data-en="Professional Licensure Exam Platform">منصة اختبارات الرخصة المهنية</h2>
-<p data-ar="تدرّب على أسئلة بنمط اختبار الرخصة المهنية، واعرف مستواك قبل يوم الاختبار." data-en="Practise licensure-style questions and know where you stand before exam day.">تدرّب على أسئلة بنمط اختبار الرخصة المهنية، واعرف مستواك قبل يوم الاختبار.</p>
-<a class="btn gold" href="https://script.google.com/macros/s/AKfycbwNVJZ1BfoBU8Gx3Zha09eo9AvUei97RzMTJYCTXoFUuBEfpFZ_8yRGJ18-U2kaaTlr/exec" target="_blank" rel="noopener" data-ar="ابدأ الاختبار ←" data-en="Start the exam →">ابدأ الاختبار ←</a></div>
-<div class="mock" aria-hidden="true"><i style="width:45%"></i><i></i><i style="width:80%"></i><div class="o"><i></i></div><div class="o ok"><i></i></div><div class="o"><i></i></div></div>
+<div class="title"><h2 data-ar="منصات الاختبارات" data-en="Exam Platforms">منصات الاختبارات</h2><p data-ar="منصتان منفصلتان: اختر الاختبار الذي تستعد له" data-en="Two separate platforms: choose the exam you are preparing for">منصتان منفصلتان: اختر الاختبار الذي تستعد له</p></div>
+<div class="exams">
+<article class="ex saudi rv">
+<span class="tag">SCFHS</span>
+<h3 data-ar="اختبار الرخصة السعودية" data-en="Saudi License Exam">اختبار الرخصة السعودية</h3>
+<p class="sub">Saudi Licensing Exam · Physiotherapy Specialist</p>
+<p data-ar="اختبارات محاكية بنفس نسب أقسام اختبار الهيئة السعودية للتخصصات الصحية ونفس معدل الوقت." data-en="Mock exams with the same section weights and pace as the Saudi Commission for Health Specialties exam.">اختبارات محاكية بنفس نسب أقسام اختبار الهيئة السعودية للتخصصات الصحية ونفس معدل الوقت.</p>
+<div class="exs"><div><b>75</b><span data-ar="سؤالًا" data-en="questions">سؤالًا</span></div><div><b>90</b><span data-ar="دقيقة" data-en="minutes">دقيقة</span></div><div><b>10</b><span data-ar="أقسام" data-en="sections">أقسام</span></div></div>
+<ul><li data-ar="نماذج اختبارية كاملة واختبار تجريبي عشوائي" data-en="Full exam forms and a random mock exam">نماذج اختبارية كاملة واختبار تجريبي عشوائي</li><li data-ar="درجتك في كل قسم مع الإجابات الصحيحة" data-en="Your score per section with the correct answers">درجتك في كل قسم مع الإجابات الصحيحة</li><li data-ar="الدخول بكود من د. محمد مشالي" data-en="Sign in with a code from Dr. Mashaly">الدخول بكود من د. محمد مشالي</li></ul>
+<a class="btn white" href="https://script.google.com/macros/s/AKfycbwNVJZ1BfoBU8Gx3Zha09eo9AvUei97RzMTJYCTXoFUuBEfpFZ_8yRGJ18-U2kaaTlr/exec?exam=saudi" target="_blank" rel="noopener" data-ar="ادخل اختبار الرخصة السعودية ←" data-en="Open the Saudi License exam →">ادخل اختبار الرخصة السعودية ←</a>
+<small data-ar="منصة تدريبية مستقلة، وليست تابعة للهيئة السعودية للتخصصات الصحية." data-en="Independent practice platform, not affiliated with SCFHS.">منصة تدريبية مستقلة، وليست تابعة للهيئة السعودية للتخصصات الصحية.</small>
+</article>
+<article class="ex npt rv">
+<span class="tag">NPT</span>
+<h3 data-ar="اختبار National PT" data-en="National PT Exam (NPT)">اختبار National PT</h3>
+<p class="sub">National PT Question Bank</p>
+<p data-ar="بنك أسئلة بالإنجليزية للتدريب حسب التخصص، مع شرح لكل إجابة." data-en="A question bank for practice by specialty, with an explanation for every answer.">بنك أسئلة بالإنجليزية للتدريب حسب التخصص، مع شرح لكل إجابة.</p>
+<div class="exs"><div><b>6,000</b><span data-ar="سؤال" data-en="questions">سؤال</span></div><div><b>15</b><span data-ar="تخصصًا" data-en="specialties">تخصصًا</span></div><div><b data-ar="50 / 20 / 10" data-en="10 / 20 / 50">50 / 20 / 10</b><span data-ar="سؤالًا في التدريب" data-en="questions per session">سؤالًا في التدريب</span></div></div>
+<ul><li data-ar="اختر التخصص وعدد الأسئلة وابدأ فورًا" data-en="Pick a specialty and a session size, then start">اختر التخصص وعدد الأسئلة وابدأ فورًا</li><li data-ar="الإجابة الصحيحة والتفسير بعد التسليم" data-en="Correct answers and explanations after you submit">الإجابة الصحيحة والتفسير بعد التسليم</li><li data-ar="مؤشر تقدم باسمك في كل تخصص" data-en="A progress bar in your name for each specialty">مؤشر تقدم باسمك في كل تخصص</li></ul>
+<a class="btn gold" href="https://script.google.com/macros/s/AKfycbwNVJZ1BfoBU8Gx3Zha09eo9AvUei97RzMTJYCTXoFUuBEfpFZ_8yRGJ18-U2kaaTlr/exec?exam=npt" target="_blank" rel="noopener" data-ar="ابدأ تدريب NPT ←" data-en="Start NPT practice →">ابدأ تدريب NPT ←</a>
+<small data-ar="منصة تدريبية مستقلة، وليست تابعة لأي جهة اختبارات رسمية." data-en="Independent practice platform, not affiliated with any official exam body.">منصة تدريبية مستقلة، وليست تابعة لأي جهة اختبارات رسمية.</small>
+</article>
 </div>
-<div class="title" style="margin:40px 0 0"><h2 data-ar="كيف تعمل منصات المقررات؟" data-en="How the course platforms work">كيف تعمل منصات المقررات؟</h2></div>
-<ul class="feats"><li class="rv"><b>🔐</b><span data-ar="دخول بكود خاص لكل طالب" data-en="Personal access code for every student">دخول بكود خاص لكل طالب</span></li><li class="rv"><b>🔓</b><span data-ar="فصول تُفتح تدريجيًا بعد اجتياز الاختبار" data-en="Chapters unlock after passing each quiz">فصول تُفتح تدريجيًا بعد اجتياز الاختبار</span></li><li class="rv"><b>📝</b><span data-ar="أسئلة تُصحَّح تلقائيًا" data-en="Auto-graded questions">أسئلة تُصحَّح تلقائيًا</span></li><li class="rv"><b>📊</b><span data-ar="متابعة تقدّم الطالب" data-en="Student progress tracking">متابعة تقدّم الطالب</span></li></ul>
 </section>
 
 <section id="about">
@@ -247,11 +265,13 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 
 <section id="contact">
 <div class="title"><h2 data-ar="تواصل معي" data-en="Get in touch">تواصل معي</h2></div>
-<div class="contact"><a href="https://scholar.google.com/citations?user=Ncjf1k4AAAAJ" target="_blank" rel="noopener"><b>🎓</b>Google Scholar<small>Scholar</small></a><a href="https://orcid.org/0009-0008-7711-925X" target="_blank" rel="noopener"><b>🆔</b>ORCID<small>0009-0008-7711-925X</small></a><a href="https://www.researchgate.net/profile/Mohamed-Mashaly-11" target="_blank" rel="noopener"><b>🔬</b>ResearchGate<small>ResearchGate</small></a><a href="https://www.linkedin.com/in/dr-mohamed-mashaly/" target="_blank" rel="noopener"><b>💼</b>LinkedIn<small>LinkedIn</small></a>
+<div class="contact"><a href="https://wa.me/966597282027" target="_blank" rel="noopener"><b>💬</b><span dir="ltr">+966 59 728 2027</span><small data-ar="واتساب" data-en="WhatsApp">واتساب</small></a>
 <a href="mailto:dmmashaly@gmail.com"><b>✉️</b>dmmashaly@gmail.com<small data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</small></a>
-<a href="https://wa.me/966597282027" target="_blank" rel="noopener"><b>💬</b><span dir="ltr">+966 59 728 2027</span><small data-ar="واتساب" data-en="WhatsApp">واتساب</small></a>
-<a href="https://maps.google.com/?q=Buraydah+Private+Colleges" target="_blank" rel="noopener"><b>📍</b><span data-ar="بريدة — القصيم" data-en="Buraydah — Qassim">بريدة — القصيم</span><small data-ar="المملكة العربية السعودية" data-en="Saudi Arabia">المملكة العربية السعودية</small></a>
-</div>
+<a href="https://maps.google.com/?q=Buraydah+Private+Colleges" target="_blank" rel="noopener"><b>📍</b><span data-ar="بريدة — القصيم" data-en="Buraydah — Qassim">بريدة — القصيم</span><small data-ar="المملكة العربية السعودية" data-en="Saudi Arabia">المملكة العربية السعودية</small></a></div>
+<div class="contact four"><a href="https://scholar.google.com/citations?user=Ncjf1k4AAAAJ" target="_blank" rel="noopener"><b>🎓</b>Google Scholar<small>Scholar</small></a>
+<a href="https://orcid.org/0009-0008-7711-925X" target="_blank" rel="noopener"><b>🆔</b>ORCID<small>0009-0008-7711-925X</small></a>
+<a href="https://www.researchgate.net/profile/Mohamed-Mashaly-11" target="_blank" rel="noopener"><b>🔬</b>ResearchGate<small>ResearchGate</small></a>
+<a href="https://www.linkedin.com/in/dr-mohamed-mashaly/" target="_blank" rel="noopener"><b>💼</b>LinkedIn<small>LinkedIn</small></a></div>
 </section>
 </main>
 
@@ -288,7 +308,7 @@ if('IntersectionObserver' in window){
   all('.rv').forEach(function(x){io.observe(x)});
 }
 if(!calm){
-  [['.hero',18],['.exam',10]].forEach(function(p){var h=$(p[0]);for(var i=0;i<p[1];i++){var b=document.createElement('i'),z=8+Math.random()*28;b.className='bubble';b.setAttribute('aria-hidden','true');b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*92+'%;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';h.appendChild(b)}});
+  [['.hero',18]].forEach(function(p){var h=$(p[0]);for(var i=0;i<p[1];i++){var b=document.createElement('i'),z=8+Math.random()*28;b.className='bubble';b.setAttribute('aria-hidden','true');b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*92+'%;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';h.appendChild(b)}});
   all('.num b').forEach(function(x){var n=+x.dataset.n,t0;requestAnimationFrame(function f(t){t0=t0||t;var k=Math.min((t-t0)/1200,1);x.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})});
 }
 })();
