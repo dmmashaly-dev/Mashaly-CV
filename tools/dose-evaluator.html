@@ -24,7 +24,7 @@ bdi[dir=auto]{unicode-bidi:plaintext;direction:inherit}
 #tip{margin-top:18px;font-weight:600;font-size:18px}
 @media(max-width:860px){#ps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#ps,.top{grid-template-columns:minmax(0,1fr)}.sc{position:sticky;top:0;z-index:2;padding-block:8px}.sc b{font-size:48px}}
 </style></head><body>
-<script>let L=0,all=()=>{};const t=a=>a[L]</script>
+<script>let L=/[?&]lang=en/.test(location.search)?1:0,all=()=>{};const t=a=>a[L]</script>
 <header><div class="w"><div><h1 id="H"></h1><p id="Hs"></p></div><button id="lang" type="button"></button></div></header>
 <main class="w"><div class="pk" id="pk"></div><div class="top"><div class="sc" aria-live="polite"><b id="sc"></b><div><h2 id="s1"></h2><p id="s2"></p></div><div class="bar"><i id="br"></i></div></div><div class="hd"><h2 id="h1b" style="font-size:18px"></h2><b id="hv"></b><p id="hp"></p></div></div><p id="tip"></p><div id="ps"></div></main>
 <script>{

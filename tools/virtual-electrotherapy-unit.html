@@ -31,7 +31,7 @@ main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;
 #ag{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#e4572e;color:#fff;font-weight:600;margin-top:12px}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#body{max-height:300px}}
 </style></head><body>
-<script>let L=0,all=()=>{};const t=a=>a[L]</script>
+<script>let L=/[?&]lang=en/.test(location.search)?1:0,all=()=>{};const t=a=>a[L]</script>
 <header><div class="w"><div><h1 id="H"></h1><p id="Hs"></p></div><button id="lang" type="button"></button></div></header>
 <div class="w"><div class="cs" id="cs"></div><main>
 <section class="pt"><h2 id="pn"></h2><p id="ph"></p><svg id="body" viewBox="0 0 420 400" direction="ltr" role="group" aria-label="Body"></svg><p class="say" id="say" aria-live="polite"></p></section>

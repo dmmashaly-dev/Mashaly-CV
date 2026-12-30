@@ -263,7 +263,7 @@ function tick(now){const s=now/1000,dt=Math.min(.05,s-pt);pt=s;const m=M(),T=S.o
   off+=dt*(m.net?-45:-45*Math.sign(Math.sin(s*3.2)));$('cur').setAttribute('stroke-dashoffset',m.dc?0:off);$('cur').style.opacity=.2+.8*env;
   if(now-f1>33){f1=now;let d='';FC.forEach(([id,col])=>{const e=$(id);if(e.getAttribute('stroke')!==col||env<.15)return;const len=e.getTotalLength(),k=Math.min(S.f||4,9),cnt=S.f>9?5:Math.max(1,Math.round(k/2));for(let i=0;i<cnt;i++){let u=((s*(S.f>9?1.3:k/cnt)+i/cnt)%1);if(id==='nm')u=1-u;const q=e.getPointAtLength((id==='nm'?1-u:u)*len);d+=`<circle cx="${q.x}" cy="${q.y}" r="4.2" fill="#fff" stroke="${col}" stroke-width="2"/>`}});$('dots').innerHTML=d}
   requestAnimationFrame(tick)}
-function start(d){try{const o=d&&d.S?d:JSON.parse(localStorage.getItem('fared')||'{}');if(o.S&&WV[o.S.w]){S={...S,...o.S};tab=K[o.tab]?o.tab:tab;L=o.L==='en'?'en':'ar';goal=G[o.goal]?o.goal:0;pi=PRE[o.pi]?o.pi:-1}}catch{}all();if(!calm)requestAnimationFrame(tick)}
+function start(d){try{const o=d&&d.S?d:JSON.parse(localStorage.getItem('fared')||'{}');if(o.S&&WV[o.S.w]){S={...S,...o.S};tab=K[o.tab]?o.tab:tab;L=o.L==='en'?'en':'ar';goal=G[o.goal]?o.goal:0;pi=PRE[o.pi]?o.pi:-1}}catch{}if(/[?&]lang=en/.test(location.search))L='en';all();if(!calm)requestAnimationFrame(tick)}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,tab,L,goal,pi}));h?.ready?h.ready(start):start(h?.data??{});
 }
 </script></body></html>
