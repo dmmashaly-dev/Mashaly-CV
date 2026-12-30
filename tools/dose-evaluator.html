@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrotherapy dose evaluator</title>
+<meta name="claude:search" content="Interactive marking tool in Arabic and English. Choose a treatment goal, set frequency, pulse duration, stimulation level, ramp, rest and time, and watch each setting earn a graded mark on its own curve. Compares graded marking with right-or-wrong marking. Also called a fuzzy logic electrotherapy scorer.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,Arial,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}.w{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}bdi{unicode-bidi:isolate;direction:ltr}
+header{background:var(--top);color:#fff;padding-block:18px 16px}header .w{display:flex;gap:16px;justify-content:space-between;align-items:start}h1{font-size:clamp(25px,3.8vw,38px);line-height:1.2;font-weight:700}header p{margin-top:4px;opacity:.9;max-width:62ch}
+#lang{flex:none;background:#fff;color:var(--top);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+.study{background:var(--soft);padding-block:24px 30px;margin-top:26px}.study h2{font-size:22px;margin-bottom:8px}.study dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:0 0 12px}.study dt{font-weight:600}.study dd{margin:0}.study a{color:inherit;overflow-wrap:anywhere}.study small{font-size:14px;color:var(--mut)}
+@media(max-width:640px){.study dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+bdi[dir=auto]{unicode-bidi:plaintext;direction:inherit}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131f);--ink:light-dark(#221833,#efeaf7);--mut:light-dark(#5b4f70,#bdb1d2);--line:light-dark(#d6cde4,#403453);--soft:light-dark(#f1ecf8,#231c30);--top:#4b2a7b;--hi:#f2a900;--cv:light-dark(#4b2a7b,#b594ea)}
+.pk{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px}.pk button,.lv button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 14px}.pk [aria-pressed=true],.lv [aria-pressed=true]{background:var(--cv);color:var(--bg);border-color:var(--cv);font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:stretch}
+.sc{background:#f2a900;color:#221833;padding:16px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center}.sc b{font-size:clamp(64px,11vw,112px);line-height:1;font-weight:700;direction:ltr}.sc h2{font-size:20px}.hd{background:var(--soft);padding:16px 20px}.hd b{font-size:44px;line-height:1.15;display:block;direction:ltr;text-align:start}
+.bar{grid-column:1/-1;height:12px;background:#fff8;direction:ltr}.bar i{display:block;height:100%;background:#4b2a7b;transition:width .25s}
+#ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px;margin-top:22px}#ps section{border-top:3px solid var(--cv);padding-top:8px}#ps h3{display:flex;justify-content:space-between;gap:8px;font-size:17px}#ps h3 bdi{font-size:20px}#ps svg{display:block;width:100%;height:112px;direction:ltr}#ps input{width:100%;height:44px;margin:0;accent-color:#f2a900;direction:ltr}#ps p{font-size:15px;color:var(--mut);line-height:1.45}.lv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#tip{margin-top:18px;font-weight:600;font-size:18px}
+@media(max-width:860px){#ps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#ps,.top{grid-template-columns:minmax(0,1fr)}.sc{position:sticky;top:0;z-index:2;padding-block:8px}.sc b{font-size:48px}}
+</style></head><body>
+<script>let L=0,all=()=>{};const t=a=>a[L]</script>
+<header><div class="w"><div><h1 id="H"></h1><p id="Hs"></p></div><button id="lang" type="button"></button></div></header>
+<main class="w"><div class="pk" id="pk"></div><div class="top"><div class="sc" aria-live="polite"><b id="sc"></b><div><h2 id="s1"></h2><p id="s2"></p></div><div class="bar"><i id="br"></i></div></div><div class="hd"><h2 id="h1b" style="font-size:18px"></h2><b id="hv"></b><p id="hp"></p></div></div><p id="tip"></p><div id="ps"></div></main>
+<script>{
+const $=i=>document.getElementById(i),LV=[['تحت الإحساس','Subsensory'],['حسي','Sensory'],['حركي','Motor'],['مؤلم','Noxious']];
+// trapezoid: zero at a, full from b to c, zero at d
+const C=[
+{n:['TENS تقليدي للألم','Conventional TENS for pain'],f:[20,60,100,150],p:[20,50,100,200],l:[0,1,.35,0],r:[-1,0,1,4],o:[-1,0,0,3],t:[5,20,30,60]},
+{n:['TENS منخفض التردد','Low-frequency TENS'],f:[0,2,4,12],p:[75,150,250,400],l:[0,.3,1,.3],r:[-1,0,1,4],o:[-1,0,0,3],t:[10,30,45,65]},
+{n:['تقوية عضلة الفخذ','Quadriceps strengthening'],f:[20,50,80,120],p:[150,300,400,600],l:[0,.1,1,.4],r:[0,2,3,5.1],o:[.5,2,5,8],t:[3,10,20,40]},
+{n:['رفع القدم أثناء المشي','Lifting the foot in walking'],f:[15,30,50,80],p:[100,200,300,450],l:[0,.1,1,.1],r:[-.1,.5,1,2.5],o:[0,1,3,6],t:[5,15,30,60]}];
+const P=[['f',['التردد','Frequency'],'pps',1,150,1,3],['p',['زمن النبضة','Pulse duration'],'µs',20,500,10,3],['l',['مستوى التنبيه','Stimulation level'],'',0,3,1,4],['r',['التدرّج','Ramp'],'s',0,5,.5,1],['o',['الراحة لكل ثانية تشغيل','Rest for each second on'],'×',0,8,.5,2],['t',['وقت الجلسة','Treatment time'],'min',5,60,5,1]];
+let ci=0,S={f:120,p:130,l:1,r:0,o:0,t:15};
+const mu=(k,x)=>{const z=C[ci][k];if(k=='l')return z[x];const[a,b,c,d]=z;return x<=a||x>=d?0:x<b?(x-a)/(b-a):x>c?(d-x)/(d-c):1};
+function calc(){let s=0,w=0,h=0;const m={};for(const q of P){m[q[0]]=mu(q[0],S[q[0]]);s+=m[q[0]]*q[6];w+=q[6];h+=m[q[0]]>=1}let v=Math.round(s/w*100);const cap=S.l==3&&m.l<1&&v>40;if(cap)v=40;return{v,m,h,cap}}
+const X=(q,x)=>10+(x-q[3])/(q[4]-q[3])*280;
+function curve(q,m){const z=C[ci][q[0]],x=X(q,S[q[0]]),y=88-m*66,pt=[[q[3],mu(q[0],q[3])]];for(const e of z)if(e>q[3]&&e<q[4])pt.push([e,mu(q[0],e)]);pt.push([q[4],mu(q[0],q[4])]);const d=pt.map((p,i)=>`${i?'L':'M'}${X(q,p[0])} ${88-p[1]*66}`).join('');
+ return`<path d="${d}L290 88L10 88Z" fill="var(--cv)" opacity=".18"/><path d="${d}" fill="none" stroke="var(--cv)" stroke-width="3"/><path d="M10 88H290" stroke="var(--mut)"/><path d="M${x} 88V${y}" stroke="#d98e00" stroke-width="3" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="8" fill="#f2a900" stroke="var(--ink)" stroke-width="2"/><g fill="var(--mut)" font-size="13" font-family="Arial"><text x="10" y="106">${q[3]}</text><text x="290" y="106" text-anchor="end">${q[4]}</text></g>`}
+const word=(m)=>m>=1?t(['في النطاق المثالي','Inside the ideal range']):m>=.6?t(['قريب، درجة كويسة','Close; a good mark']):m>0?t(['بعيد شوية، درجة قليلة','Some way off; a low mark']):t(['برّه الحدود، صفر','Outside the limits; zero']);
+function build(){$('pk').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i==ci}">${t(c.n)}</button>`).join('');
+ $('ps').innerHTML=P.map(q=>`<section><h3><span>${t(q[1])}</span><bdi id="v-${q[0]}"></bdi></h3>${q[0]=='l'?`<div class="lv">${LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${S.l==i}">${t(l)}</button>`).join('')}</div>`:`<svg id="g-${q[0]}" viewBox="0 0 300 112" aria-hidden="true"></svg><input type="range" id="i-${q[0]}" min="${q[3]}" max="${q[4]}" step="${q[5]}" value="${S[q[0]]}" aria-label="${t(q[1])}">`}<p id="m-${q[0]}"></p></section>`).join('');upd()}
+function upd(){const r=calc();for(const q of P){const k=q[0],m=r.m[k];$('v-'+k).textContent=k=='l'?'':S[k]+' '+q[2];if(k!='l')$('g-'+k).innerHTML=curve(q,m);$('m-'+k).textContent=t([`الدرجة ${Math.round(m*100)}%، والوزن ${q[6]}. `,`Mark ${Math.round(m*100)}%, weight ${q[6]}. `])+word(m)}
+ $('sc').textContent=r.v;$('br').style.width=r.v+'%';$('s1').textContent=t(['الدرجة المتدرجة من 100','Graded mark out of 100']);$('s2').textContent=r.cap?t(['المستوى مؤلم من غير داعي، فالدرجة ماتعديش 40','The level is painful without reason, so the mark cannot pass 40']):r.v>=90?t(['جرعة ممتازة','Excellent dose']):r.v>=70?t(['جرعة مقبولة، ومحتاجة ضبط','Acceptable; needs adjusting']):r.v>=50?t(['نص الطريق','Halfway there']):t(['الجرعة مش مناسبة للهدف','The dose does not suit the goal']);
+ $('h1b').textContent=t(['لو التصحيح صح أو غلط بس','If marking were only right or wrong']);$('hv').textContent=r.h+' / 6';$('hp').textContent=t(['الإعداد القريب بياخد صفر زي البعيد','A near miss gets zero, the same as a wild guess']);
+ const w=P.map(q=>[(1-r.m[q[0]])*q[6],q]).sort((a,b)=>b[0]-a[0])[0];$('tip').textContent=w[0]>0?t([`أكبر مكسب دلوقتي: صلّح ${w[1][1][0]}`,`Biggest gain now: fix the ${w[1][1][1].toLowerCase()}`]):t(['كل الإعدادات في النطاق المثالي','Every setting is in its ideal range'])}
+$('pk').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ci=+b.dataset.c;build()}};
+$('ps').addEventListener('input',e=>{const k=e.target.id.slice(2);if(k in S){S[k]=+e.target.value;upd()}});
+$('ps').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){S.l=+b.dataset.l;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);upd()}});
+window.__t={C,P,S,calc,set ci(i){ci=i}};all=build;
+}</script>
+<section class="study"><div class="w"><h2 id="Sh"></h2><dl id="Sd"></dl><p><a id="Sl" href="https://doi.org/10.1016/j.eswa.2023.119621" target="_blank" rel="noopener"></a></p><p><small id="Sx"></small></p></div></section>
+<script>{const D={"h": ["مقيّم الجرعة الكهربية", "Electrotherapy dose evaluator"], "s": ["اختار الهدف واضبط الإعدادات. كل إعداد بياخد درجة على حسب قربه من المثالي، مش صح أو غلط.", "Choose a goal and set the dose. Each setting earns a mark for how close it is, not just right or wrong."], "d": [["الدراسة", "The study"], ["Rueda وزملاؤه، مجلة Expert Systems with Applications سنة 2023، المجلد 219، رقم 119621", "Rueda and colleagues, Expert Systems with Applications, 2023, volume 219, article 119621"], ["عملوا إيه", "What they did"], ["نظام بيقيّم اختيار الطالب للتردد وزمن النبضة والشدة والوقت، باستخدام fuzzy sets، ويدّي درجة للعلاج كله", "A system that marks a student’s choice of frequency, pulse width, intensity and time with fuzzy sets, then scores the whole treatment"], ["الفكرة", "The idea"], ["الإعداد القريب من الصح ياخد درجة أقل شوية، مش صفر", "A setting close to correct loses a little, instead of scoring zero"], ["الفرق عن FARED WP", "How FARED WP differs"], ["النظام ده بيصحّح بعد الاختيار. FARED WP بيعلّم الطالب يختار، ويوريه التأثير على العصب والعضلة. والاتنين ممكن يكمّلوا بعض في بحثك", "This system marks a choice after it is made. FARED WP teaches the choice and shows its effect on nerve and muscle. The two could work together in your research"]], "l": "https://doi.org/10.1016/j.eswa.2023.119621", "x": ["اعتمدنا على ملخص الدراسة بس. المنحنيات والأوزان هنا من وضعنا للتدريس، ومش من النظام الأصلي. راجعها قبل ما تستخدمها في تقييم طلاب.", "Based on the study abstract only. The curves and weights here were set for teaching and do not come from the original system. Review them before marking students."]},$=i=>document.getElementById(i);
+const lang=()=>{document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';$('H').textContent=t(D.h);$('Hs').textContent=t(D.s);$('lang').textContent=L?'عربي':'English';$('Sh').textContent=t(['الفكرة جاية منين؟','Where does the idea come from?']);$('Sl').textContent=t(['افتح المصدر','Open the source']);$('Sx').textContent=t(D.x);let h='';for(let i=0;i<D.d.length;i+=2)h+=`<div><dt>${t(D.d[i])}</dt><dd>${t(D.d[i+1])}</dd></div>`;$('Sd').innerHTML=h;all()};
+$('lang').onclick=()=>{L=1-L;lang()};lang()}</script></body></html>

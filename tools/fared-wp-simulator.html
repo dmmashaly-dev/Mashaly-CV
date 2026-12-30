@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FARED WP simulator</title>
+<meta name="claude:search" content="Interactive electrotherapy trainer in Arabic and English. Seven letter buttons (frequency, amplitude, ramp, electrodes, duty cycle, waveform, pulse duration) each change a drawing of skin, fat and muscle, the nerve fibers that fire, the level of stimulation and the wave on a scope. Has ready treatment settings and practice goals to check. Also called a TENS and NMES parameter simulator.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1326);--ink:light-dark(#14213a,#e9eefb);--mut:light-dark(#4d5b75,#a9b6d3);--line:light-dark(#d3dbea,#2a3757);--soft:light-dark(#eef3fc,#141f3a);--top:light-dark(#1746a2,#12357c);--c:#1c84c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,Arial,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f5b72e;outline-offset:2px}
+h1,h2,h3,p{margin:0}bdi,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff;padding:20px 0 16px}
+header .r{display:flex;align-items:center;gap:14px;justify-content:space-between}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;font-weight:700}
+header p{max-width:62ch;margin:8px 0 12px;color:#dbe6ff}
+#lang{background:#fff;color:#1746a2;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;flex:none}
+.pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pre label{font-weight:500}
+.pre select{min-height:44px;border-radius:10px;border:0;background:#fff;color:#14213a;padding:0 12px;max-width:100%;color-scheme:light}
+</style>
+<header><div class="wrap">
+<div class="r"><h1 dir="ltr">FARED WP</h1><button id="lang">English</button></div>
+<p id="sub">سبع قرارات لأي تيار. اضغط على حرف، غيّر قيمته، وشوف تأثيره على العصب والعضلة والموجة.</p>
+<div class="pre"><label for="pre" id="lpre">ابدأ من علاج جاهز</label><select id="pre"></select></div>
+</div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;padding-block:20px 8px;grid-template-areas:"s c" "w c";align-items:start}
+.stage{grid-area:s}.waves{grid-area:w}.ctl{grid-area:c}
+#scene{display:block;width:100%;max-height:46vh;background:#dfe9f7;border-radius:14px 14px 0 0}
+#scene text{font:600 15px "Readex Pro",Arial;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;fill:#14213a}
+#scene text.on{stroke:none;fill:#fff}
+.lev{position:relative;height:46px;display:flex;direction:ltr;border-radius:0 0 14px 14px;overflow:hidden}
+.lev i{font-style:normal;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:end center;padding-bottom:3px;line-height:1.5;overflow:hidden;white-space:nowrap;transition:width .25s}
+.lev b{position:absolute;top:0;width:24px;height:17px;margin-left:-12px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);transition:left .15s}
+.say{margin-top:10px;font-weight:600;font-size:17px;min-height:1.6em}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "c" "w";gap:14px;padding-top:0}
+.stage{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:8px;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);border-bottom:1px solid var(--line)}
+#scene{max-height:34vh}.say{font-size:15px;margin-top:6px}.lev{height:38px}}
+</style>
+<main class="wrap">
+<section class="stage" aria-label="Tissue">
+<svg id="scene" viewBox="0 0 460 290" preserveAspectRatio="xMidYMid meet" direction="ltr" role="img" aria-label="Skin, fat and muscle under two electrodes"></svg>
+<div class="lev" id="lev"><i style="background:#75849a"></i><i style="background:#1c78b8"></i><i style="background:#2a7f36"></i><i style="background:#b3302a"></i><b></b></div>
+<p class="say" id="say" aria-live="polite"></p>
+</section>
+<style>
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;direction:ltr}
+.tabs button{border:2px solid var(--k);background:var(--soft);border-radius:11px;padding:0 0 5px;overflow:hidden;line-height:1.2}
+.tabs b{display:block;background:var(--k);color:#fff;font-size:clamp(20px,3vw,27px);padding:5px 0}
+.tabs span{display:block;font-size:13px;padding-top:5px;overflow:hidden;white-space:nowrap;text-overflow:clip;font-weight:500}
+.tabs [aria-selected=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--k)}
+.box{margin-top:14px;border:2px solid var(--c);border-radius:14px;padding:14px 16px 16px}
+.box h2{font-size:22px;line-height:1.3}.box .q{color:var(--mut)}
+.row{margin-top:12px}.row .h{display:flex;justify-content:space-between;gap:10px;font-weight:500}.row output{font-weight:700;direction:ltr}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--c);direction:ltr}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.opts button{min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.opts [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+.eff{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.eff li{margin:4px 0}.eff ul{margin:6px 0 0;padding-inline-start:20px}
+.eff .warn{color:light-dark(#a3231d,#ff9d94);font-weight:600}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:14px 0 0}
+.out div{border-top:1px solid var(--line);padding:8px 0}.out dt{font-size:14px;color:var(--mut)}.out dd{margin:0;font-weight:600}
+</style>
+<section class="ctl">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="box" id="box"><h2 id="bt"></h2><p class="q" id="bq"></p><div id="ctrls"></div><div class="eff"><strong id="bn"></strong><ul id="be"></ul></div></div>
+<dl class="out" id="out"></dl>
+</section>
+<style>
+.waves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure{margin:0;background:#0d1c3f;color:#fff;border-radius:12px;padding:10px 10px 8px;border:3px solid transparent}
+figure.hot{border-color:#f5b72e}
+figure svg{display:block;width:100%;height:104px;direction:ltr}
+figcaption{font-size:14px;line-height:1.45}figcaption small{display:block;font-size:13px;color:#b9c9ee}
+@media(max-width:560px){.waves{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="waves">
+<figure id="g1"><svg viewBox="0 0 300 100" preserveAspectRatio="none"></svg><figcaption><b id="c1"></b><small id="d1"></small></figcaption></figure>
+<figure id="g2"><svg viewBox="0 0 300 100" preserveAspectRatio="none"></svg><figcaption><b id="c2"></b><small id="d2"></small></figcaption></figure>
+<figure id="g3"><svg viewBox="0 0 300 100" preserveAspectRatio="none"></svg><figcaption><b id="c3"></b><small id="d3"></small></figcaption></figure>
+</section>
+</main>
+<style>
+.ch{background:var(--soft);margin-top:18px;padding:26px 0 30px}
+.ch h2{font-size:27px;line-height:1.2}.ch>div>p{color:var(--mut);margin:6px 0 14px}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.goals button{text-align:start;min-height:64px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.goals [aria-pressed=true]{border-color:#1c78b8;box-shadow:inset 0 0 0 1px #1c78b8}
+#go{margin-top:14px;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:#f5b72e;color:#14213a;font-weight:700}
+#res{margin-top:14px;display:grid;gap:6px}
+#res div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:10px;padding:6px}
+#res b{height:38px;display:grid;place-items:center;border-radius:8px;color:#fff;font-size:19px}
+footer{padding:18px 0 30px;color:var(--mut);font-size:14px}
+</style>
+<section class="ch"><div class="wrap"><h2 id="ht"></h2><p id="hp"></p><div class="goals" id="goals"></div><button id="go"></button><div id="res" aria-live="polite"></div></div></section>
+<footer class="wrap"><p id="note"></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+let L='ar'; const t=(a,e)=>L==='ar'?a:e, n=x=>`<bdi>${x}</bdi>`;
+const K={F:'#1c78b8',A:'#b3302a',R:'#2a7f36',E:'#c2570f',D:'#6a3d9e',W:'#0b7a80',P:'#946400'};
+const NAME={F:['Frequency','التردد: كام نبضة في الثانية؟','How many pulses a second?'],A:['Amplitude','الشدة: التيار قوي قد إيه؟','How strong?'],R:['Ramp','التدرّج: بيطلع بهدوء قد إيه؟','How gently does it rise?'],E:['Electrodes','الأقطاب: المسافة والحجم','How far apart, how big?'],D:['Duty cycle','وقت التشغيل ووقت الراحة','How long on, how long off?'],W:['Waveform','شكل الموجة','What shape?'],P:['Pulse duration','طول النبضة الواحدة','How long is one pulse?']};
+const WV={sym:['Symmetrical biphasic'],asym:['Asymmetrical biphasic'],mono:['Monophasic'],twin:['Twin peak (HVPC)'],rus:['Russian, 2500 Hz'],ifc:['Interferential, 4000 Hz'],dc:['Direct current (DC)']};
+const PRE=[['Conventional TENS',{f:80,a:28,r:0,g:6,z:1,on:10,off:0,w:'sym',p:75}],['Low-frequency TENS',{f:3,a:42,r:0,g:7,z:1,on:10,off:0,w:'sym',p:200}],['Brief-intense TENS',{f:125,a:50,r:0,g:5,z:1,on:10,off:0,w:'sym',p:300}],['NMES for strength',{f:60,a:36,r:2,g:10,z:2,on:10,off:50,w:'sym',p:350}],['Russian current',{f:50,a:46,r:2,g:10,z:2,on:10,off:50,w:'rus',p:350}],['FES for foot drop',{f:40,a:36,r:.5,g:5,z:0,on:5,off:10,w:'asym',p:250}],['IFC',{f:100,a:22,r:0,g:9,z:1,on:10,off:0,w:'ifc',p:125}],['HVPC for a wound',{f:100,a:24,r:0,g:12,z:1,on:10,off:0,w:'twin',p:75}],['Iontophoresis',{f:0,a:3,r:30,g:12,z:1,on:10,off:0,w:'dc',p:0}]];
+let S={...PRE[1][1]},tab='F',goal=0,pi=1,showRes=false;
+const PW=[3,5,8];
+function M(s=S){ // teaching model: Weiss strength-duration law with illustrative constants
+  const dc=s.w==='dc',mf=s.w==='rus'||s.w==='ifc',p=s.w==='rus'?200:s.w==='ifc'?125:s.p,pad=PW[s.z],k=[.8,1,1.2][s.z],max=dc?10:100;
+  const th=(rh,c)=>rh*(1+c/p)*k; let sn=th(8,60),mo=th(12,200)*(1+Math.max(0,6-s.g)*.06),no=th(18,450)*(mf?1.15:1);
+  if(dc){sn=1;mo=99;no=5} if(mo>no&&!dc)no=mo*1.3;
+  const lv=s.a<sn?0:s.a<mo&&s.a<no?1:s.a<no?2:3;
+  const q=Math.min(1,Math.pow(Math.min(1,(s.g+pad*.5)/16),.7)*s.a/(s.a+10)*1.1), depth=q<.12?0:q<.3?1:q<.57?2:3;
+  const mus=!dc&&s.a>=mo&&depth>1, resp=!mus?0:s.f<10?1:s.f<30?2:3, rec=mus?Math.min(1,.45+(s.a-mo)/mo*.7):0;
+  const net=dc?2:(s.w==='mono'||s.w==='twin')?1:0, share=s.off?s.on/(s.on+s.off):1, fat=!mus?0:s.f*share*rec;
+  return{dc,mf,p,pad,max,sn,mo,no,lv,q,depth,mus,resp,rec,net,share,ft:!mus?0:fat<10?1:fat<28?2:3,short:s.g<pad}
+}
+const LV=()=>[t('تحت الإحساس','Subsensory'),t('حسي','Sensory'),t('حركي','Motor'),t('مؤلم','Noxious')];
+const RS=()=>[t('مفيش انقباض','No contraction'),t('رعشات منفصلة (twitches)','Separate twitches'),t('انقباض مهزوز غير مكتمل','Shaky, incomplete contraction'),t('انقباض ناعم متصل (tetany)','Smooth contraction (tetany)')];
+const DP=()=>[t('الجلد بس','Skin only'),t('الجلد والدهون','Skin and fat'),t('العضلة السطحية','Superficial muscle'),t('العضلة العميقة','Deep muscle')];
+/* ---- scene ---- */
+const Y0=66,arcs=5;
+$('scene').innerHTML=`<defs><linearGradient id="mg" x2="0" y2="1"><stop stop-color="#d4584c"/><stop offset="1" stop-color="#a93a33"/></linearGradient></defs>
+<rect id="skin" x="-400" y="${Y0}" width="1260" height="20" fill="#eab58f"/><rect x="-400" y="86" width="1260" height="28" fill="#f7dc8f"/>
+<g fill="#fbe9b8">${Array.from({length:61},(_,i)=>`<ellipse cx="${i*21-392}" cy="${i%2?95:106}" rx="9" ry="6"/>`).join('')}</g>
+<rect x="-400" y="112" width="1260" height="178" fill="#7d2a28"/><path id="m1"/><path id="m2"/><g id="fib" stroke="#e9938a" stroke-width="1.4" fill="none" opacity=".75"></g>
+<path d="M-400 268H0Q60 258 230 260T460 268H860V290H-400Z" fill="#efe9d8"/>
+<g id="acid"></g><g id="cur" fill="none" stroke="#ffe14d" stroke-linecap="round"></g>
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path id="nb" d="M250 78H330Q344 78 344 60V16"/><path id="nm" d="M262 150H380Q396 150 396 130V16"/><path id="np" d="M262 92H350Q368 92 368 74V16"/></g>
+<g id="dots"></g><g id="pads"></g>
+<text x="8" y="81">Skin</text><text x="8" y="105">Fat</text><text x="8" y="138">Muscle</text><text x="8" y="222">Deep muscle</text><text x="8" y="283">Bone</text>
+<g id="tags"></g>`;
+const FC=[['nb','#1c78b8','Aβ',1],['np','#b3302a','Aδ, C',3],['nm','#2a7f36','Motor',2]];
+function scene(){const m=M(),px=12,w=m.pad*px,x1=230-S.g*px/2-w/2,x2=230+S.g*px/2+w/2,D=m.q*200;
+  const col=S.w==='dc'||m.net?['#c0392b','#22304a']:['#1746a2','#1746a2'];
+  $('pads').innerHTML=[[x1,0],[x2,1]].map(([x,i])=>`<path d="M${x} 52C${x} 20 ${x+(i?20:-20)} 26 ${x+(i?26:-26)} 0" fill="none" stroke="${col[i]}" stroke-width="4"/><rect x="${x-w/2}" y="52" width="${w}" height="14" rx="4" fill="${col[i]}"/>${m.net?`<text class="on" x="${x}" y="64" text-anchor="middle">${i?'−':'+'}</text>`:''}`).join('');
+  $('acid').innerHTML=m.net?[x1,x2].map((x,i)=>`<rect x="${x-w/2}" y="${Y0}" width="${w}" height="20" fill="${i?'#8e44ad':'#e74c3c'}" opacity="${Math.min(.85,m.dc?.2+S.a*.12:.12+S.a*.004)}"/>`).join(''):'';
+  $('cur').innerHTML=S.a?Array.from({length:arcs},(_,i)=>{const d=D*(i+1)/arcs,c=Y0+d/.75,o=(i-2)*w*.13;return`<path d="M${x1-o} ${Y0}C${x1-o} ${c} ${x2+o} ${c} ${x2+o} ${Y0}" stroke-width="${(3.4-i*.35)*(.5+Math.min(1,S.a/m.max*2)*.6)}" opacity="${.95-i*.12}" ${m.dc?'':'stroke-dasharray="12 9"'}/>`}).join(''):'';
+  FC.forEach(([id,c,,l])=>{const on=id==='nb'?m.lv>=1:id==='np'?m.lv===3:m.mus;$(id).setAttribute('stroke',on?c:'#a7b1c2')});
+  $('tags').innerHTML=[['nb',340,'end'],['np',368,'middle'],['nm',402,'start']].map(([id,x,a])=>{const f=FC.find(q=>q[0]===id),on=$(id).getAttribute('stroke')===f[1];return`<text x="${x}" y="${id==='np'?46:14}" text-anchor="${a}" style="fill:${on?f[1]:'#5a6780'}">${f[2]}</text>`}).join('');
+  muscle(m.resp===3?m.rec:0)}
+let last=-1;
+function muscle(c){c=Math.round(c*40)/40;if(c===last)return;last=c;const deep=M().depth===3?c:0,
+  b=(y,h,k)=>{const u=k*22;return`M-400 ${y+6}H0Q230 ${y-u} 460 ${y+6}H860V${y+h-6}H460Q230 ${y+h+u} 0 ${y+h-6}H-400Z`};
+  $('m1').setAttribute('d',b(120,62,c));$('m2').setAttribute('d',b(192,60,deep));
+  $('m1').setAttribute('fill',c>.1?'#d8392f':'url(#mg)');$('m2').setAttribute('fill',deep>.1?'#c9332b':'#a84740');
+  $('fib').innerHTML=[134,144,154,166].map((y,i)=>`<path d="M-400 ${y}H0Q230 ${y+(i-1.5)*c*11} 460 ${y}H860"/>`).join('')+[208,220,232].map((y,i)=>`<path d="M-400 ${y}H0Q230 ${y+(i-1)*deep*11} 460 ${y}H860"/>`).join('')}
+/* ---- scopes ---- */
+function shape(x0,w,h,kind){const y=50;
+  if(kind==='sym')return`M${x0} ${y}V${y-h}H${x0+w/2}V${y+h}H${x0+w}V${y}`;
+  if(kind==='asym')return`M${x0} ${y}V${y-h}H${x0+w*.5}V${y+h*.75}Q${x0+w*.62} ${y+4} ${x0+w*1.5} ${y}`;
+  if(kind==='mono')return`M${x0} ${y+30}V${y+30-h*1.7}H${x0+w}V${y+30}`;
+  return`M${x0} ${y+30}L${x0+w*.08} ${y+30-h*1.7}Q${x0+w*.2} ${y+18} ${x0+w*.45} ${y+24}L${x0+w*.5} ${y+30-h*1.35}Q${x0+w*.65} ${y+22} ${x0+w} ${y+30}`}
+const line=(d,c='#ffe14d',f='none',o=1)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="2.4" vector-effect="non-scaling-stroke" opacity="${o}"/>`,ax=y=>line(`M0 ${y}H300`,'#4c639a');
+function scopes(){const m=M(),h=6+S.a/m.max*38,uni=m.net,y=uni?80:50;let a='',b='';
+  if(m.dc){a=line(`M0 80V${80-h*1.7}H300`);b=a}
+  else if(m.mf){const cyc=S.w==='rus'?5:8;a='M0 50';for(let x=0;x<=300;x+=2)a+=`L${x} ${50-h*Math.sin(x/300*cyc*2*Math.PI)}`;a=line(a);
+    const N=Math.min(S.f,60);let d='';if(S.w==='rus')for(let i=0;i<S.f;i++){const x=i*300/S.f,w=150/S.f;d+=`M${x} ${50-h}h${w}v${2*h}h${-w}z`}
+    else{let u='',v='';for(let i=0;i<=600;i++){const e=h*Math.abs(Math.sin(Math.PI*S.f*i/600));u+=`${i?'L':'M'}${i/2} ${50-e}`;v=`L${i/2} ${50+e}`+v}d=u+v+'z'}
+    b=`<path d="${d}" fill="#ffe14d"/>`}
+  else{const w=Math.max(6,S.p/1000*300);a=line(shape(40,w,h,S.w)+'H300');let d='';for(let i=0;i<S.f;i++){const x=i*300/S.f+1;d+=uni?`M${x} 80V${80-h*1.7}`:`M${x} ${50-h}V${50+h}`}b=line(d)}
+  $('g1').firstElementChild.innerHTML=ax(y)+a;$('g2').firstElementChild.innerHTML=ax(y)+b;
+  const T=S.off?S.on+S.off:20,on=S.off?S.on:20,k=300/T,r=Math.min(S.r,S.off?on/2:12)*k,H=12+S.a/m.max*68,e=on*k;
+  $('g3').firstElementChild.innerHTML=ax(92)+line(S.off?`M0 92L${r} ${92-H}H${e-r}L${e} 92H300Z`:`M0 92L${r} ${92-H}H300V92Z`,'#ffe14d','#ffe14d55')+'<path id="ph" d="M0 0V100" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  $('d1').textContent=m.dc?t('التيار مستمر، مفيش نبضات','No pulses: the flow never stops'):m.mf?t('العرض 2 ms','Window: 2 ms'):t('العرض 1000 µs','Window: 1000 µs');
+  $('d2').textContent=m.dc?t('خط ثابت','One flat line'):S.w==='rus'?t(`${S.f} حزمة في الثانية`,`${S.f} bursts a second`):S.w==='ifc'?t(`${S.f} beat في الثانية`,`${S.f} beats a second`):t(`${S.f} نبضة في الثانية`,`${S.f} pulses a second`);
+  $('d3').textContent=S.off?t(`${S.on} ث تشغيل، ${S.off} ث راحة. العرض أسرع 5 مرات`,`${S.on} s on, ${S.off} s off. Shown 5× faster`):t('مستمر بدون راحة','Continuous, no rest')}
+/* ---- controls ---- */
+const rng=(id,lab,min,max,step,val,out)=>`<div class="row"><div class="h"><label for="${id}">${lab}</label><output for="${id}">${out}</output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+const opt=(k,cur,arr,lab)=>`<div class="row"><div class="h"><span>${lab}</span></div><div class="opts">${arr.map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(v)===String(cur)}"><bdi>${x}</bdi></button>`).join('')}</div></div>`;
+const U={f:v=>v+(S.w==='rus'?' bursts/s':S.w==='ifc'?' beats/s':' pps'),a:v=>v+' mA',r:v=>v+' s',g:v=>v+' cm',on:v=>v+' s',off:v=>v?v+' s':t('مستمر','none'),p:v=>v+' µs'};
+function ctrls(){const m=M();let h='';
+  if(tab==='F')h=opt('band',m.dc?'dc':m.mf?S.w:'low',[['dc','0 Hz'],['low','Low, 1–150'],['rus','2500 Hz'],['ifc','4000 Hz']],t('تردد التيار نفسه (carrier)','The current itself (carrier)'))+(m.dc?'':rng('f',S.w==='rus'?t('عدد الحزم في الثانية','Bursts a second'):S.w==='ifc'?'Beat frequency':t('عدد النبضات في الثانية','Pulses a second'),1,150,1,S.f,U.f(S.f)));
+  if(tab==='A')h=rng('a',t('الشدة','Intensity'),0,m.max,m.dc?.5:1,S.a,U.a(S.a));
+  if(tab==='R')h=rng('r',t('زمن الطلوع والنزول','Time to rise and to fall'),0,m.dc?30:5,.5,S.r,U.r(S.r));
+  if(tab==='E')h=rng('g',t('المسافة بين القطبين','Gap between the pads'),1,15,1,S.g,U.g(S.g))+opt('z',S.z,[[0,t('صغير','Small')],[1,t('متوسط','Medium')],[2,t('كبير','Large')]],t('حجم القطب','Pad size'));
+  if(tab==='D')h=rng('on',t('وقت التشغيل','On time'),1,30,1,S.on,U.on(S.on))+rng('off',t('وقت الراحة','Off time'),0,60,5,S.off,U.off(S.off));
+  if(tab==='W')h=opt('w',S.w,Object.entries(WV).map(([k,v])=>[k,v[0]]),t('اختار الشكل','Choose a shape'));
+  if(tab==='P')h=m.dc||m.mf?'':rng('p',t('زمن النبضة','Pulse duration'),20,500,5,S.p,U.p(S.p));
+  $('ctrls').innerHTML=h}
+function effects(){const m=M(),o=[],w=x=>o.push('!'+x),a=x=>o.push(x),r1=Math.round;
+  if(tab==='F'){
+    if(m.dc)a(t('تيار مستمر: مفيش نبضات، فالعضلة مش بتنقبض. الشغل كله على الأيونات تحت الجلد.','No pulses, so no contraction. The work is on the ions under the pads.'));
+    else{a([,t('أقل من 10: كل نبضة تعمل رعشة لوحدها.','Below 10: each pulse gives its own twitch.'),t('من 10 لـ 30: الرعشات بتقرب من بعض والعضلة بتتهز.','10 to 30: twitches begin to join, and the muscle shakes.'),t('فوق 30: الرعشات اتلحمت في انقباض ناعم (tetany). كل ما تزود، التعب ييجي أسرع.','Above 30: twitches join into tetany. Higher means sooner fatigue.')][S.f<10?1:S.f<30?2:3]);
+      if(!m.mus)a(t('الشدة لسه ماوصلتش العصب الحركي، فالمريض بيحس بيها كنبض أو تنميل بس.','Amplitude is below motor level, so the patient only feels it.'))}
+    if(m.mf)a(t(`الـ carrier السريع بيعدي الجلد بسهولة: مقاومة الجلد حوالي ${n('40 Ω')} عند ${n('4000 Hz')} مقابل ${n('3000 Ω')} عند ${n('50 Hz')}. الإحساس تحت القطب أريح.`,`A fast carrier passes the skin easily: about ${n('40 Ω')} at ${n('4000 Hz')}, against ${n('3000 Ω')} at ${n('50 Hz')}. It feels softer under the pad.`));
+    else if(!m.dc)a(t('تغيير عدد النبضات مش بيغيّر العمق. العمق من المسافة بين الأقطاب (E) والشدة (A).','Pulse rate does not change depth. Depth comes from the pad gap (E) and the amplitude (A).'))}
+  if(tab==='A'){a([t('المريض مش حاسس بحاجة. مستوى الـ microcurrent.','The patient feels nothing. This is microcurrent territory.'),t('تنميل واضح ومريح: ألياف Aβ شغالة وبتقفل بوابة الألم.','Clear, comfortable tingling: Aβ fibers fire and close the gate.'),t('العصب الحركي اشتغل: العضلة بتنقبض.','Motor nerve fires: the muscle contracts.'),m.dc?t('حرق! التيار المستمر فوق 4 mA بيأذي الجلد.','Burn risk: DC above 4 mA harms the skin.'):t('مؤلم، قريب من آخر تحمل المريض. لثواني أو دقايق بس.','Painful, near tolerance. Seconds to a few minutes only.')][m.lv]);
+    if(m.lv===2&&!m.mus)w(t('الشدة كافية، لكن التيار سطحي ومش واصل للعضلة. بعّد الأقطاب.','Strong enough, but too shallow to reach muscle. Move the pads apart.'));
+    if(!m.dc)a(t(`حدود المستويات هنا تقريباً: إحساس ${n(r1(m.sn))}، انقباض ${n(r1(m.mo))}، ألم ${n(r1(m.no))} mA. غيّر P وشوفها بتتحرك.`,`Here the levels start near ${n(r1(m.sn))} (feeling), ${n(r1(m.mo))} (contraction) and ${n(r1(m.no))} mA (pain). Change P and watch them move.`));
+    a(t('اضبطها آخر حاجة، ببطء، واسأل المريض.','Set it last, slowly, and ask the patient.'))}
+  if(tab==='R'){a(S.r<=.5?t('طلوع سريع: مناسب للـ FES لأن القدم لازم تترفع في وقتها. ممكن يفاجئ المريض.','Fast rise: right for FES, where the foot must lift in time. It may surprise the patient.'):S.r<=2?t('طلوع هادي: مناسب لتقوية العضلة.','Gentle rise: suits strengthening.'):t('طلوع بطيء جداً: ألطف للعضلة المشدودة أو الـ spastic.','Slow rise: kindest for a stiff or spastic muscle.'));
+    if(m.dc&&S.r<20)w(t('مع DC اطلع ببطء، حوالي 30 ثانية. الوقف المفاجئ بيعمل صدمة خفيفة.','With DC rise slowly, about 30 s. A sudden stop gives a small shock.'));
+    if(!S.off&&!m.dc)a(t('التيار مستمر، فالـ ramp بيظهر في البداية بس.','The current is continuous, so the ramp shows only at the start.'))}
+  if(tab==='E'){a(S.g>=9?t('مسافة كبيرة: التيار بينزل أعمق، لكن أقل تحديداً.','Far apart: the current runs deeper, but is less exact.'):S.g>=5?t('مسافة متوسطة.','A middle gap.'):t('مسافة قريبة: التيار بيفضل سطحي.','Near: the current stays shallow.'));
+    a([t('قطب صغير: كثافة أعلى، إحساس حاد، ومناسب لعضلة صغيرة.','Small pad: high density, sharper feeling, for a small muscle.'),t('قطب متوسط.','A medium pad.'),t('قطب كبير: أريح ولعضلة كبيرة، لكن ممكن ينتشر لعضلة مجاورة.','Large pad: comfortable, for a big muscle. It may spread to the neighbor.')][S.z]);
+    if(m.short)w(t('خطر: لازم مسافة عرض قطب واحد على الأقل بينهم.','Too close: leave at least one electrode width between them.'))}
+  if(tab==='D'){const pc=r1(m.share*100);a(S.off?t(`Duty cycle = ${n(S.on+' ÷ '+(S.on+S.off)+' = '+pc+'%')}. النسبة ${n('1 : '+(+(S.off/S.on).toFixed(1)))}.`,`Duty cycle = ${n(S.on+' ÷ '+(S.on+S.off)+' = '+pc+'%')}. Ratio ${n('1 : '+(+(S.off/S.on).toFixed(1)))}.`):t(`مستمر، ${n('100%')}.`,`Continuous, ${n('100%')}.`));
+    if(m.resp>1)(m.ft===3?w:a)(m.ft===3?t('العضلة هتتعب بسرعة. زود وقت الراحة: ابدأ بـ 1 : 5.','The muscle will tire fast. Add rest: begin at 1 : 5.'):t('فيه وقت راحة كفاية للعضلة تستعيد نشاطها.','There is enough rest for the muscle to recover.'));
+    else a(t('مفيش انقباض متصل هنا، فمش محتاج وقت راحة.','No sustained contraction here, so no rest is needed.'))}
+  if(tab==='W'){a({sym:t('وجهين متساويين: مفيش شحنة باقية في الجلد. الأريح للعلاج الطويل.','Two equal phases: no charge stays behind. Kindest for long treatments.'),asym:t('وجهين مختلفين لكن متوازنين: مناسبة للعضلات الصغيرة.','Two different but balanced phases. Good for small muscles.'),mono:t('اتجاه واحد: فيه قطب موجب وقطب سالب، والشحنة بتتجمع.','One direction: a positive and a negative pole, and charge collects.'),twin:t('قمتين قصيرتين جداً في اتجاه واحد: الشحنة قليلة رغم الجهد العالي. لالتئام الجروح.','Two very short peaks, one direction: little charge despite high voltage. For wounds.'),rus:t('موجة 2500 Hz في حزم: لتقوية العضلة.','A 2500 Hz wave in bursts, for strengthening.'),ifc:t('تيارين متوسطي التردد بيتقابلوا ويعملوا beat منخفض جوه النسيج.','Two medium-frequency currents meet and make a low beat in the tissue.'),dc:t('تيار في اتجاه واحد باستمرار: لتوصيل الدواء عبر الجلد (iontophoresis).','Constant flow one way: carries a drug through the skin (iontophoresis).')}[S.w]);
+    if(m.dc)w(t('حمض تحت القطب الموجب وقلوي تحت السالب: خطر حرق.','Acid forms at the anode and alkali at the cathode: it can burn.'));
+    else if(S.w==='mono')w(t('مع مدة طويلة أو شحنة كبيرة ممكن يهيّج الجلد.','Long use or much charge can irritate the skin.'))}
+  if(tab==='P'){if(m.dc)a(t('مفيش مدة نبضة: التيار مابيقفش. غيّر W لو عايز نبضات.','No pulse duration: the current never pauses. Change W for pulses.'));
+    else if(m.mf)a(t(`ثابتة من الـ carrier: الدورة الواحدة ${n(S.w==='rus'?'400 µs':'250 µs')}.`,`Fixed by the carrier: one cycle lasts ${n(S.w==='rus'?'400 µs':'250 µs')}.`));
+    else{a(S.p<=100?t('نبضة قصيرة: بتختار الأعصاب الحسية، والمسافة قبل الانقباض كبيرة.','Short pulse: picks sensory nerves, with a wide margin before contraction.'):S.p<=250?t('نبضة متوسطة: بتوصل للأعصاب الحركية. مناسبة لعضلة صغيرة.','Middle pulse: reaches motor nerves. Suits a small muscle.'):t('نبضة طويلة: انقباض بشدة أقل لعضلة كبيرة، لكن حد الألم قرّب.','Long pulse: contraction at a lower amplitude, for a big muscle, but pain comes closer.'));
+      a(t('بص على شريط المستويات: كل ما النبضة تطول، الحدود بتقرب من بعض وتتحرك ناحية الصفر.','Watch the level bar: a longer pulse pulls every threshold down and closer together.'));
+      a(t('عضلة فقدت عصبها محتاجة 10 ms أو أكتر، أطول بكتير من هنا.','A muscle without its nerve needs 10 ms or more, far beyond this range.'))}}
+  $('be').innerHTML=o.map(x=>x[0]==='!'?`<li class="warn">${x.slice(1)}</li>`:`<li>${x}</li>`).join('')}
+/* ---- goals ---- */
+const G=[
+ {ar:'ألم حاد: تنميل بس من غير انقباض',en:'Acute pain: tingling, no contraction',c:(s,m)=>({F:[s.f>=60,'60–150'],A:[m.lv===1,t('مستوى حسي','sensory level')],D:[!s.off,t('مستمر','continuous')],W:[!m.net,t('من غير شحنة باقية','no net charge')],P:[m.mf||s.p<=100,'50–100 µs']})},
+ {ar:'ألم مزمن: رعشات واضحة لإفراز الإندورفين',en:'Longer relief: visible twitches',c:(s,m)=>({F:[!m.dc&&s.f>=2&&s.f<=10,t('2–4 (لحد 10 مع IFC)','2–4 (up to 10 with IFC)')],A:[m.lv===2&&m.mus,t('مستوى حركي','motor level')],D:[!s.off,t('مستمر','continuous')],W:[!m.net,t('من غير شحنة باقية','no net charge')],P:[m.mf||s.p>=150&&s.p<=250,'150–250 µs']})},
+ {ar:'تقوية الـ quadriceps بعد عملية ركبة',en:'Stronger quadriceps after knee surgery',c:(s,m)=>({F:[!m.dc&&s.f>=50&&s.f<=80,'50–80'],A:[m.lv===2&&m.mus&&m.rec>.8,t('انقباض قوي كامل','a full, firm contraction')],R:[s.r>=1&&s.r<=3,t('حوالي 2 ث','about 2 s')],E:[s.z===2&&!m.short,t('قطب كبير ومسافة كافية','large pads, enough gap')],D:[s.off>=s.on*3&&s.on>=5,'10 : 50'],W:[!m.net,'symmetrical / Russian'],P:[m.mf||s.p>=300&&s.p<=400,'300–400 µs']})},
+ {ar:'Foot drop: القدم ترفع في وقتها أثناء المشي',en:'Foot drop: lift the foot in time',c:(s,m)=>({F:[!m.dc&&s.f>=30&&s.f<=50,'30–50'],A:[m.lv===2&&m.mus,t('مستوى حركي','motor level')],R:[s.r<=.5,t('قصير: 0.5 ث','short: 0.5 s')],E:[s.z<2&&!m.short,t('قطب صغير أو متوسط','small or medium pads')],D:[s.off>=s.on,t('5 ث تشغيل، 10 راحة','5 s on, 10 s off')],W:[s.w==='sym'||s.w==='asym','biphasic'],P:[s.p>=200&&s.p<=300,'200–300 µs']})},
+ {ar:'الوصول لعضلة عميقة بانقباض ناعم',en:'Reach a deep muscle, smoothly',c:(s,m)=>({F:[m.resp===3,t('فوق 30','above 30')],A:[m.depth===3&&m.lv===2,t('حركي وواصل للعميق','motor, and reaching deep')],E:[s.g>=9&&!m.short,t('مسافة 9 سم أو أكتر','gap of 9 cm or more')],W:[!m.net,t('من غير شحنة باقية','no net charge')]})},
+ {ar:'توصيل دواء عبر الجلد',en:'Carry a drug through the skin',c:(s,m)=>({A:[m.dc&&s.a>=1&&s.a<=4,'1–4 mA'],R:[s.r>=20||false,t('حوالي 30 ث (متاح مع DC)','about 30 s (offered with DC)')],E:[s.g>=10,'10–15 cm'],D:[!s.off,t('مستمر','continuous')],W:[m.dc,'DC']})}];
+function result(){if(!showRes){$('res').innerHTML='';return}
+  const c=G[goal].c(S,M()),e=Object.entries(c),bad=e.filter(x=>!x[1][0]).length;
+  $('res').innerHTML=`<p><b style="all:unset;font-weight:700">${bad?t(`فاضل ${bad} من ${e.length}`,`${bad} of ${e.length} still to fix`):t('تمام! كل الحروف صح.','Correct. Every letter fits.')}</b></p>`+e.map(([k,[ok,tip]])=>`<div><b style="background:${ok?'#2a7f36':'#b3302a'}">${k}</b><span>${ok?t('صح','Correct'):t('عدّلها: ','Change it: ')+n(tip)}</span></div>`).join('')}
+/* ---- draw all ---- */
+const short=()=>({F:M().dc?'0':S.f,A:S.a,R:S.r+'s',E:S.g+'cm',D:S.off?S.on+':'+S.off:'100%',W:{sym:'Sym',asym:'Asym',mono:'Mono',twin:'Twin',rus:'Rus',ifc:'IFC',dc:'DC'}[S.w],P:M().dc?'–':M().mf?'fixed':S.p});
+function live(){const m=M(),v=short();
+  $('tabs').innerHTML=Object.keys(K).map(k=>`<button role="tab" id="t${k}" data-t="${k}" style="--k:${K[k]}" aria-selected="${k===tab}" aria-label="${NAME[k][0]}"><b>${k}</b><span>${v[k]}</span></button>`).join('');
+  const z=$('lev').children,e=[0,Math.min(m.sn,m.max),Math.min(m.mo,m.no,m.max),Math.min(m.no,m.max),m.max];
+  for(let i=0;i<4;i++){const w=(e[i+1]-e[i])/m.max*100;z[i].style.width=w+'%';z[i].textContent=w>15?LV()[i]:''}
+  z[4].style.left=`clamp(12px,${S.a/m.max*100}%,calc(100% - 12px))`;
+  const feel=m.dc?t(`تيار مستمر ${n(S.a+' mA')}: أيونات تحت الأقطاب`,`Direct current, ${n(S.a+' mA')}: ions under the pads`):RS()[m.resp];
+  $('say').innerHTML=`${LV()[m.lv]} · ${feel}`;
+  $('out').innerHTML=[[t('العمق','Depth reached'),DP()[m.depth]],[t('استجابة العضلة','Muscle response'),RS()[m.resp]],[t('تعب العضلة','Muscle fatigue'),[t('لا يوجد','None'),t('بطيء','Slow'),t('متوسط','Moderate'),t('سريع','Fast')][m.ft]],[t('الجلد تحت القطب','Skin under the pad'),m.dc&&S.a>4||m.short?t('خطر حرق','Burn risk'):m.net===2?t('تجمع أيونات','Ions collect'):m.net?t('شحنة قليلة باقية','Some charge stays'):t('آمن: مفيش شحنة باقية','Kind: no net charge')]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  scene();scopes();effects();result();[['g1','PWA'],['g2','FW'],['g3','RDA']].forEach(([g,k])=>$(g).classList.toggle('hot',k.includes(tab)));
+  $('pre').value=pi;try{localStorage.setItem('fared',JSON.stringify({S,tab,L,goal,pi}))}catch{}}
+function all(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  $('lang').textContent=t('English','العربية');$('sub').textContent=t('سبع قرارات لأي تيار. اضغط على حرف، غيّر قيمته، وشوف تأثيره على العصب والعضلة والموجة.','Seven decisions for any current. Pick a letter, change it, and watch the nerve, the muscle and the wave.');
+  $('lpre').textContent=t('ابدأ من علاج جاهز','Start from a treatment');$('pre').innerHTML=`<option value="-1" hidden>${t('إعداداتك','Your settings')}</option>`+PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+  $('bt').innerHTML=`<bdi>${NAME[tab][0]}</bdi>`;$('bq').textContent=NAME[tab][t(1,2)];$('bn').textContent=t('تأثيره دلوقتي','What it does now');$('box').style.setProperty('--c',K[tab]);
+  $('c1').textContent=t('نبضة واحدة','One pulse');$('c2').textContent=t('ثانية واحدة','One second');$('c3').textContent=t('دورة كاملة','One full cycle');
+  $('ht').textContent=t('جرّب بنفسك','Set it yourself');$('hp').textContent=t('اختار هدف، اضبط السبع حروف فوق، واضغط تحقق.','Choose a goal, set the letters above, then check.');$('go').textContent=t('تحقق من إعداداتي','Check my settings');
+  $('goals').innerHTML=G.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===goal}">${g[L]}</button>`).join('');
+  $('note').textContent=t('نموذج تعليمي مبسّط. أرقام الـ mA والحدود بين المستويات توضيحية وبتختلف من مريض لمريض، ومش جرعات علاج. القيم المقترحة من كتاب Electrotherapy 2، د. محمد مشالي.','A simplified teaching model. The mA values and thresholds are illustrative, differ between patients, and are not treatment doses. Suggested ranges: Electrotherapy 2, Mohamed Mashaly.');
+  ctrls();live()}
+function setW(w){const was=M().dc;S.w=w;const m=M();if(m.dc){S.f=0;S.a=Math.min(S.a,3);S.off=0;S.r=Math.max(S.r,5)}else{if(was){S.a=25;S.f=S.f||60}S.p=S.p||75;S.f=S.f||60;S.r=Math.min(S.r,5)}}
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';all()};
+$('pre').onchange=e=>{pi=+e.target.value;S={...PRE[pi][1]};showRes=false;all()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;all();$('t'+tab).focus({preventScroll:true})}};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=Object.keys(K);tab=k[(k.indexOf(tab)+d+7)%7];all();$('t'+tab).focus({preventScroll:true})}};
+$('ctrls').oninput=e=>{const k=e.target.id;S[k]=+e.target.value;pi=-1;showRes=false;e.target.closest('.row').querySelector('output').textContent=U[k](S[k]);live()};
+$('ctrls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;pi=-1;showRes=false;if(k==='z')S.z=+v;else if(k==='w')setW(v);else setW(v==='low'?(['sym','asym','mono','twin'].includes(S.w)?S.w:'sym'):v);all();const f=[...$('ctrls').querySelectorAll('[data-k]')].find(x=>x.dataset.k===k&&x.dataset.v===v);f&&f.focus({preventScroll:true})};
+$('goals').onclick=e=>{const b=e.target.closest('[data-g]');if(b){goal=+b.dataset.g;showRes=false;all()}};
+$('go').onclick=()=>{showRes=true;result()};
+/* ---- motion ---- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let off=0,pt=0,f1=0;
+function tick(now){const s=now/1000,dt=Math.min(.05,s-pt);pt=s;const m=M(),T=S.off?S.on+S.off:20,c=(s*(S.off?5:1))%T,on=S.off?S.on:20,r=Math.min(S.r,S.off?on/2:12);
+  let env=S.off?(c>on?0:Math.min(1,r?c/r:1,r?(on-c)/r:1)):1;env=Math.max(0,env);
+  const ph=document.getElementById('ph');if(ph)ph.setAttribute('d',`M${c/T*300} 0V100`);
+  let tw=0;if(m.mus){const N=Math.ceil(S.f*.32)+1,p=1/S.f,l=s%p;for(let i=0;i<N;i++){const x=(l+i*p)/.045;tw+=x*Math.exp(1-x)}tw=Math.min(1,tw*(S.f<10?.62:.36))}
+  muscle(tw*m.rec*env);
+  off+=dt*(m.net?-45:-45*Math.sign(Math.sin(s*3.2)));$('cur').setAttribute('stroke-dashoffset',m.dc?0:off);$('cur').style.opacity=.2+.8*env;
+  if(now-f1>33){f1=now;let d='';FC.forEach(([id,col])=>{const e=$(id);if(e.getAttribute('stroke')!==col||env<.15)return;const len=e.getTotalLength(),k=Math.min(S.f||4,9),cnt=S.f>9?5:Math.max(1,Math.round(k/2));for(let i=0;i<cnt;i++){let u=((s*(S.f>9?1.3:k/cnt)+i/cnt)%1);if(id==='nm')u=1-u;const q=e.getPointAtLength((id==='nm'?1-u:u)*len);d+=`<circle cx="${q.x}" cy="${q.y}" r="4.2" fill="#fff" stroke="${col}" stroke-width="2"/>`}});$('dots').innerHTML=d}
+  requestAnimationFrame(tick)}
+function start(d){try{const o=d&&d.S?d:JSON.parse(localStorage.getItem('fared')||'{}');if(o.S&&WV[o.S.w]){S={...S,...o.S};tab=K[o.tab]?o.tab:tab;L=o.L==='en'?'en':'ar';goal=G[o.goal]?o.goal:0;pi=PRE[o.pi]?o.pi:-1}}catch{}all();if(!calm)requestAnimationFrame(tick)}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,tab,L,goal,pi}));h?.ready?h.ready(start):start(h?.data??{});
+}
+</script></body></html>
