@@ -133,6 +133,8 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 .app #up{bottom:calc(82px + env(safe-area-inset-bottom))}
 .app footer{padding-bottom:110px}
 .app .links{display:none}.app nav .logo{display:block;margin-inline-end:auto}
+.shelves.tl{grid-template-columns:1fr 1fr}.shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:700px){.shelves.tl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,6 +142,7 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 <a class="logo" href="#top" data-ar="د. محمد مشالي" data-en="Dr. Mashaly">د. محمد مشالي</a>
 <div class="links">
 <a href="#books" data-ar="الكتب" data-en="Books">الكتب</a>
+<a href="#tools" data-ar="الأدوات" data-en="Tools">الأدوات</a>
 <a href="#exam" data-ar="الاختبارات" data-en="Exams">الاختبارات</a>
 <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
 <a href="#experience" data-ar="الخبرات" data-en="Experience">الخبرات</a>
@@ -196,6 +199,20 @@ footer{margin-top:70px;background:#041a2e;color:#b9cfe2;text-align:center;paddin
 <p class="credit" dir="ltr">Cover pictures: Yeza, Rathfelder, Almondbite3 (CC BY-SA 4.0), Shixart1985 (CC BY 2.0), via Wikimedia Commons, cropped. Anatomy: BodyParts3D (CC BY-SA 2.1 JP).</p>
 <div class="title" style="margin:40px 0 0"><h2 data-ar="كيف تعمل منصات المقررات؟" data-en="How the course platforms work">كيف تعمل منصات المقررات؟</h2></div>
 <ul class="feats"><li class="rv"><b>🔐</b><span data-ar="دخول بكود خاص لكل طالب" data-en="Personal access code for every student">دخول بكود خاص لكل طالب</span></li><li class="rv"><b>🔓</b><span data-ar="فصول تُفتح تدريجيًا بعد اجتياز الاختبار" data-en="Chapters unlock after passing each quiz">فصول تُفتح تدريجيًا بعد اجتياز الاختبار</span></li><li class="rv"><b>📝</b><span data-ar="أسئلة تُصحَّح تلقائيًا" data-en="Auto-graded questions">أسئلة تُصحَّح تلقائيًا</span></li><li class="rv"><b>📊</b><span data-ar="متابعة تقدّم الطالب" data-en="Student progress tracking">متابعة تقدّم الطالب</span></li></ul>
+</section>
+
+<section id="tools">
+<div class="title"><h2 data-ar="أدوات تفاعلية" data-en="Interactive Tools">أدوات تفاعلية</h2><p data-ar="جرّب التيار الكهربائي بنفسك، مجانًا ومن غير تسجيل دخول" data-en="Try the electrical current yourself, free and with no sign-in">جرّب التيار الكهربائي بنفسك، مجانًا ومن غير تسجيل دخول</p></div>
+<div class="shelves tl"><article class="shelf rv" style="--c:#1746a2"><a href="tools/fared-wp-simulator.html" data-tool target="_blank" rel="noopener" aria-label="FARED WP simulator">
+<img class="shot" src="tool-fared-wp-simulator.jpg" alt="" width="846" height="476" loading="lazy">
+<div class="meta"><h3 data-ar="محاكي FARED WP" data-en="FARED WP simulator">محاكي FARED WP</h3><p data-ar="غيّر حرفًا واحدًا وشاهد ما يحدث للعصب والعضلة والموجة" data-en="Change one letter and watch the nerve, the muscle and the waveform">غيّر حرفًا واحدًا وشاهد ما يحدث للعصب والعضلة والموجة</p><span class="go" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</span></div></a></article><article class="shelf rv" style="--c:#2c3a42"><a href="tools/virtual-electrotherapy-unit.html" data-tool target="_blank" rel="noopener" aria-label="Virtual electrotherapy unit">
+<img class="shot" src="tool-virtual-electrotherapy-unit.jpg" alt="" width="846" height="476" loading="lazy">
+<div class="meta"><h3 data-ar="جهاز علاج كهربائي افتراضي" data-en="Virtual electrotherapy unit">جهاز علاج كهربائي افتراضي</h3><p data-ar="اقرأ الحالة وضع الأقطاب واضبط الجهاز، ثم اعرف أخطاءك" data-en="Read the case, place the pads, set the machine, then see your mistakes">اقرأ الحالة وضع الأقطاب واضبط الجهاز، ثم اعرف أخطاءك</p><span class="go" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</span></div></a></article><article class="shelf rv" style="--c:#4d2a7c"><a href="tools/dose-evaluator.html" data-tool target="_blank" rel="noopener" aria-label="Electrotherapy dose evaluator">
+<img class="shot" src="tool-dose-evaluator.jpg" alt="" width="846" height="476" loading="lazy">
+<div class="meta"><h3 data-ar="مقيّم الجرعة الكهربائية" data-en="Electrotherapy dose evaluator">مقيّم الجرعة الكهربائية</h3><p data-ar="كل إعداد يأخذ درجة حسب قربه من النطاق المناسب" data-en="Each setting earns a mark for how close it is to a suitable range">كل إعداد يأخذ درجة حسب قربه من النطاق المناسب</p><span class="go" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</span></div></a></article><article class="shelf rv" style="--c:#a8326a"><a href="tools/first-day-clinic.html" data-tool target="_blank" rel="noopener" aria-label="First day in the electro clinic">
+<img class="shot" src="tool-first-day-clinic.jpg" alt="" width="846" height="476" loading="lazy">
+<div class="meta"><h3 data-ar="أول يوم في عيادة العلاج الكهربائي" data-en="First day in the electro clinic">أول يوم في عيادة العلاج الكهربائي</h3><p data-ar="قصة تفاعلية: اختياراتك تغيّر استجابة المريض" data-en="An interactive story: your choices change how the patient responds">قصة تفاعلية: اختياراتك تغيّر استجابة المريض</p><span class="go" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</span></div></a></article></div>
+<p class="credit" data-ar="للتعليم فقط، وليست مصدرًا لجرعات العلاج." data-en="For teaching only, not a source of treatment doses.">للتعليم فقط، وليست مصدرًا لجرعات العلاج.</p>
 </section>
 
 <section id="exam">
@@ -292,7 +309,7 @@ var root=document.documentElement,$=function(s){return document.querySelector(s)
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function lang(l){root.lang=l;root.dir=l=='ar'?'rtl':'ltr';all('[data-ar]').forEach(function(x){x.textContent=x.getAttribute('data-'+l)});$('#lang').textContent=l=='ar'?'EN':'ع';set('me_lang',l)}
+function lang(l){root.lang=l;root.dir=l=='ar'?'rtl':'ltr';all('[data-ar]').forEach(function(x){x.textContent=x.getAttribute('data-'+l)});$('#lang').textContent=l=='ar'?'EN':'ع';all('[data-tool]').forEach(function(x){x.search=l=='en'?'?lang=en':''});set('me_lang',l)}
 function theme(m){root.dataset.theme=m;$('#theme').textContent=m=='dark'?'☀️':'🌙';set('me_theme',m)}
 lang(get('me_lang')||'ar');theme(get('me_theme')||'light');
 $('#lang').onclick=function(){lang(root.lang=='ar'?'en':'ar')};
